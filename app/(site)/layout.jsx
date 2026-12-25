@@ -1,4 +1,4 @@
-import './globals.css';
+import '../globals.css';
 import { getProducts, lite } from '@/lib/products';
 import { site } from '@/lib/site';
 import Footer from '@/components/Footer';
