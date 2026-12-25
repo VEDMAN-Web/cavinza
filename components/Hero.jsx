@@ -33,7 +33,7 @@ export default function Hero({ list }) {
     const tick = (t) => {
       frame = requestAnimationFrame(tick);
       const dt = Math.min(400, t - (last ?? t)); last = t;
-      if (!s.seen) return;
+      if (!s.seen || !dust.current) return;
       drift(s, orb.current, dust.current);
       const hold = !!(s.over || s.focus || t < s.free); // wait while someone is choosing
       if (hold !== s.held) { s.held = hold; el.toggleAttribute('data-hold', hold); }

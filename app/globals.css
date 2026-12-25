@@ -362,3 +362,6 @@ body{margin:0;background:#FFFBFC}
 .cv button:disabled{opacity:.55;cursor:default}
 .cv .nl{text-decoration:underline;text-decoration-color:rgba(156,53,96,.35);text-underline-offset:3px;text-decoration-thickness:1px;transition:color .25s,text-decoration-color .25s}.cv .nl:hover{color:var(--ac);text-decoration-color:currentColor}
 @container pg (min-width:761px){.qz.notes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* touch screens have no hover, so the hover pictures are not downloaded there */
+@media (hover:none){.pc .im .q,.pc .im u{display:none}.pc:hover .im .f{opacity:1;transform:translateX(-50%)}}

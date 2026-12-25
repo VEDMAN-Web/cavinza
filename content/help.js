@@ -29,7 +29,7 @@ export const policies = {
     name: 'Privacy', title: 'Privacy Policy | Cavinza',
     description: 'What information Cavinza collects when you order a perfume, how we use it, who sees it, and how to ask us to show, correct or delete it.',
     body: [
-      ['What we collect', 'We ask for your name, mobile number, address and order details, because we cannot deliver a perfume without them. We never ask for your card number or UPI PIN, on this site or on WhatsApp.'],
+      ['What we collect', 'We ask for your name, mobile number, address and order details, because we cannot deliver a perfume without them. On this site or on WhatsApp, we will never ask you for a card number or a UPI PIN.'],
       ['How we use it', 'Your details are used to confirm, pack and deliver your order, and to answer your questions about it.'],
       ['Who sees it', 'We share your address and phone number with the courier who brings your parcel. We do not sell customer information.'],
       ['What stays on your phone', 'Your bag and your saved perfumes are kept in your own browser. They do not reach us until you place an order, and clearing your browser data removes them.'],

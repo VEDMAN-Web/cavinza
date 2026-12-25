@@ -1,5 +1,5 @@
 // Bottle pictures come in two sizes, so phones download the small one.
-export function Bottle({ slug, side = false, alt = '', sizes = '110px', ...rest }) {
+export function Bottle({ slug, side = false, alt = '', sizes = '90px', ...rest }) {
   const f = `/img/${slug}${side ? '-q' : ''}`;
   return <img src={`${f}.webp`} srcSet={`${f}-240.webp 240w, ${f}.webp 540w`} sizes={sizes} width="540" height="945" alt={alt} {...rest} />;
 }

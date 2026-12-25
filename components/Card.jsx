@@ -7,7 +7,7 @@ import Icon from './Icon';
 import { useStore } from './Store';
 import { flyToBag } from './motion';
 
-export default function Card({ p, i = 0, onAdd }) {
+export default function Card({ p, i = 0, onAdd, eager }) {
   const { wish, toggleWish, add, say } = useStore(), loved = wish.includes(p.slug), href = '/perfumes/' + p.slug;
   const put = (e) => {
     if (onAdd) return onAdd(p);
@@ -17,7 +17,7 @@ export default function Card({ p, i = 0, onAdd }) {
     <article className="pc glass" style={{ ...tint(p.look.tint), '--i': i }}>
       <button className="ic ht" aria-label={(loved ? 'Remove ' : 'Save ') + p.name} aria-pressed={loved} onClick={() => toggleWish(p.slug)}><Icon name="heart" style={{ fill: loved ? '#D4567E' : 'none' }} /></button>
       <Link className="im" href={href} tabIndex={-1} aria-hidden="true">
-        <Bottle className="f" slug={p.slug} alt={altOf(p)} loading="lazy" /><Bottle className="q" slug={p.slug} side loading="lazy" />
+        <Bottle className="f" slug={p.slug} alt={altOf(p)} loading={eager ? undefined : 'lazy'} /><Bottle className="q" slug={p.slug} side loading="lazy" />
         {[p.look.top[0], p.look.heart[0], p.look.base[0]].map((k, n) => <u key={n} className={icon(k)} />)}
       </Link>
       <div className="bt">
