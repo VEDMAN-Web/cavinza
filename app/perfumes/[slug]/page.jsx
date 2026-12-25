@@ -62,7 +62,7 @@ async function Perfume({ p, products }) {
         </div>
       </div></section>
       <section className="sec lt"><div className="w"><div className="head"><h2>What {p.name} smells like</h2>{p.story && <P>{p.story}</P>}</div>
-        <ul className="pyr">{STAGES.map(([name, k, colour]) => <li key={k} className="rv" style={{ '--pc': colour }}><NoteIcons keys={p.look[k]} /><span style={{ color: 'var(--ac)', fontWeight: 600, fontSize: 14 }}>{name}</span><span className="dsp" style={{ fontSize: 18.5, lineHeight: 1.35 }}>{linked(p.notes[k])}</span></li>)}</ul></div></section>
+        <ul className="pyr">{STAGES.map(([name, k, colour]) => <li key={k} style={{ '--pc': colour }}><NoteIcons keys={p.look[k]} /><span style={{ color: 'var(--ac)', fontWeight: 600, fontSize: 14 }}>{name}</span><span className="dsp" style={{ fontSize: 18.5, lineHeight: 1.35 }}>{linked(p.notes[k])}</span></li>)}</ul></div></section>
       <section className="sec dk"><div className="w two" style={{ alignItems: 'start' }}>
         <div className="stack"><h2>When and how to wear it</h2>{p.wearIt && <P>{p.wearIt}</P>}{pair && <P>{`If you like ${p.name}, try [${pair.name}](/perfumes/${pair.slug}) next. ${p.pair.why || ''}`}</P>}{guide && <P>{`From the journal: [${guide.title}](/journal/${guide.slug}).`}</P>}</div>
         <Faq items={await readyFaq(qa)} /></div></section>

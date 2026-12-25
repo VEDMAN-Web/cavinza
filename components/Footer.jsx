@@ -10,7 +10,7 @@ const list = (l) => <ul>{l.map(([href, n]) => <li key={href}><Link href={href}>{
 export default async function Footer() {
   const s = await getSettings();
   return (
-    <footer className="ft"><img className="ftm" src="/img/fish.svg" width="380" height="380" alt="" loading="lazy" />
+    <footer className="ft">
       <div className="w stack" style={{ gap: 30, position: 'relative' }}>
         <div className="fg">
           <div className="stack"><img src="/img/logo-p.svg" width="148" height="150" alt="Cavinza Parfum and Cosmetics" style={{ width: 148, height: 'auto' }} loading="lazy" /><P style={{ maxWidth: 360 }}>Cavinza is a perfume and cosmetics brand from Vapi, Gujarat, making eau de parfum for people who like to leave an impression.</P></div>

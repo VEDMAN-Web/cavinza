@@ -27,7 +27,7 @@ const STOPS = [
 export function Day({ p, texts, intro }) {
   const [t, setT] = useState(50), n = t < 34 ? 0 : t < 67 ? 1 : 2, s = STOPS[n];
   return (
-    <div className="day rv" style={tint(s.tint)}>
+    <div className="day" style={tint(s.tint)}>
       <div className="dst"><div className="orb2">{STOPS.map((x, i) => <div key={x.name} className={i === n ? 'cl on' : 'cl'}>{cloud(x.keys, DAY_SPOTS).map((k, j) => <i key={j} className="ing" style={k.style}><b className={k.cls} /></i>)}</div>)}
         <Bottle className="bt0" p={p} alt={altOf(p)} sizes="155px" loading="lazy" /></div></div>
       <div className="stack" style={{ gap: 13 }}><h2>{p.name}, note by note</h2><p className="j">{intro}</p>

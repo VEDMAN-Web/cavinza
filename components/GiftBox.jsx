@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { tint } from '@/lib/scent';
 import { rupees } from '@/lib/site';
 import Card, { Nudge } from './Card';
@@ -7,16 +7,21 @@ import { altOf, Bottle } from './Pic';
 import { useStore } from './Store';
 
 export default function GiftBox() {
-  const { products, by, add, say, setOpen } = useStore(), [box, setBox] = useState([]), [note, setNote] = useState('');
+  const { products, by, add, say, setOpen } = useStore(), [box, setBox] = useState([]), [note, setNote] = useState(''), top = useRef();
   const n = box.length, left = 3 - n, full = n === 3, stock = products.filter((p) => p.inStock);
-  const put = (p) => (full ? say('Your box is full. Remove one to swap it.') : setBox([...box, p.slug]));
+  const put = (p) => {
+    if (full) return say('Your box is full. Remove one to swap it.');
+    setBox([...box, p.slug]);
+    say(left > 1 ? `${p.name} is in. Choose ${left - 1} more` : `${p.name} is in. Your box is full`);
+    if (left === 1) top.current.scrollIntoView({ behavior: 'smooth', block: 'center' }); // show the finished box
+  };
   const toBag = () => {
     if (!full) return say(`Choose ${left} more to fill the box`);
     add({ slugs: box, note: note.trim() }); setBox([]); setNote(''); setOpen('bag');
   };
   return (
     <div className="w stack" style={{ gap: 24 }}>
-      <div className="glass card stack" style={{ gap: 15 }}><div className="row sp"><h2>Your box</h2><span style={{ color: 'var(--mu)' }} role="status">{full ? 'Your box is full' : `${n} of 3 chosen`}</span></div>
+      <div ref={top} className="glass card stack" style={{ gap: 15 }}><div className="row sp"><h2>Your box</h2><span style={{ color: 'var(--mu)' }} role="status">{full ? 'Your box is full' : `${n} of 3 chosen`}</span></div>
         <div className="f2 boxg" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
           {[0, 1, 2].map((i) => { const p = by(box[i]); return p
             ? <div key={i} className="slot" style={{ ...tint(p.look.tint), background: 'radial-gradient(60% 60% at 50% 40%,#fff,transparent 80%),linear-gradient(170deg,var(--h1),var(--h2))' }}><button aria-label={'Remove ' + p.name} onClick={() => setBox(box.filter((_, j) => j !== i))}><Bottle key={p.slug + i} p={p} alt={altOf(p)} /></button></div>

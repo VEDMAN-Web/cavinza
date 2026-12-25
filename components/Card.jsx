@@ -35,8 +35,8 @@ export function Nudge({ n, title = 'Still deciding?', text = 'Answer three quest
   const gap = (cols) => cols - (n % cols);
   return (
     <Link className="nudge" href="/scent-finder" style={{ '--n': gap(5), '--t': gap(4), '--h': gap(3), '--m': gap(2) }}>
-      <img src="/img/scene-trio-760.webp" alt="" width="760" height="475" loading="lazy" />
-      <span className="glass"><span className="dsp" style={{ fontSize: 20, lineHeight: 1.25, display: 'block' }}>{title}</span><span style={{ display: 'block', marginTop: 4 }}>{text}</span></span>
+      <span className="sh"><img src="/img/scene-trio-760.webp" alt="" width="760" height="475" loading="lazy" /></span>
+      <span className="tx"><span className="dsp">{title}</span>{text}</span>
     </Link>
   );
 }

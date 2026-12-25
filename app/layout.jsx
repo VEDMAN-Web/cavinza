@@ -5,6 +5,7 @@ import { site } from '@/lib/site';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import Panels from '@/components/Panels';
+import Reveal from '@/components/Reveal';
 import Store from '@/components/Store';
 import Transition from '@/components/Transition';
 
@@ -37,6 +38,7 @@ export default async function Layout({ children }) {
               <Footer />
             </div>
             <Panels />
+            <Reveal />
           </div>
         </Transition></Store>
       </body>
