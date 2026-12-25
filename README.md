@@ -29,3 +29,7 @@ Text in `content` and `data` can hold links written as `[words](/address)`.
 ## Orders
 
 Orders are saved in the `orders` collection. `npm run orders` lists them, and `npm run orders -- CVZ1024 packed` moves one to a new step.
+
+## Server
+
+`deploy/setup.sh` prepares the server once and `cavinza-update` puts the newest version live. The site keeps out of Google until `ALLOW_INDEXING=true` is set, which should only happen on the real domain.
