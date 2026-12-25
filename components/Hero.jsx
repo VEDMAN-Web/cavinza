@@ -9,10 +9,10 @@ const STAY = 3000; // how long each perfume stays, in milliseconds
 const DUST = { pink: ['#F59DB6', '#FFD3C2', '#D9B4F2'], lilac: ['#B79BEE', '#F3AED0', '#A9C1F7'], sky: ['#93BCF2', '#BBA9F0', '#F6B3C6'], butter: ['#F3C75F', '#F9B08E', '#F6AFC8'], peach: ['#F5B07E', '#F2CB72', '#EE9FB0'] };
 
 export default function Hero({ list }) {
-  const [now, setNow] = useState(0), p = list[now], [first, ...rest] = p.name.split(' ');
+  const [now, setNow] = useState(0), [moved, setMoved] = useState(false), p = list[now], [first, ...rest] = p.name.split(' ');
   const root = useRef(), orb = useRef(), dust = useRef(), live = useRef({});
 
-  const pick = (i) => { const s = live.current; i %= list.length; s.time = 0; s.burst = 24; s.wait = 12; setNow(i); };
+  const pick = (i) => { const s = live.current; i %= list.length; s.time = 0; s.burst = 24; s.wait = 12; setNow(i); setMoved(true); };
   useEffect(() => { live.current.next = () => pick(now + 1); live.current.colours = DUST[p.look.tint]; });
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function Hero({ list }) {
     return () => { cancelAnimationFrame(frame); eye.disconnect(); for (const k in on) el.removeEventListener(k, on[k]); };
   }, []);
 
-  const word = now % 2 ? 'swb' : 'swa';
+  const word = !moved ? '' : now % 2 ? 'swb' : 'swa'; // the first name is simply there
   return (
     <section className="hero hbig" ref={root} style={tint(p.look.tint)}>
       <div className="mesh" aria-hidden="true"><i /><i /><i /></div>

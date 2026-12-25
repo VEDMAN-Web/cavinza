@@ -25,8 +25,7 @@ export default async function Page({ searchParams }) {
   await signedIn();
   const { show } = await searchParams, tab = TABS.some(([k]) => k === show) ? show : 'pages';
   return (
-    <div className="in"><div className="top0"><Title as="h1" help={{ journal: help.journal, notes: help.noteList, collections: help.collections }[tab] || help.pages}>Website</Title>{ADD[tab] && <Link className="btn bg" href={`/admin/pages/${tab}/new`}><Icon name="more" />{ADD[tab]}</Link>}</div>
-      <nav className="chs" aria-label="Kinds of text">{TABS.map(([k, name]) => <Link key={k} className={k === tab ? 'chip on' : 'chip'} aria-current={k === tab ? 'page' : undefined} href={k === 'pages' ? '/admin/pages' : '/admin/pages?show=' + k}>{name}</Link>)}</nav>
+    <div className="in"><div className="top0"><Title as="h1" help={{ journal: help.journal, notes: help.noteList, collections: help.collections }[tab] || help.pages}>{TABS.find(([k]) => k === tab)[1]}</Title>{ADD[tab] && <Link className="btn bg" href={`/admin/pages/${tab}/new`}><Icon name="more" />{ADD[tab]}</Link>}</div>
       <List tab={tab} />
     </div>
   );

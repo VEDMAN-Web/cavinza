@@ -3,6 +3,7 @@ import { getCollections } from '@/lib/content';
 import { getProducts, lite } from '@/lib/products';
 import { getSettings } from '@/lib/settings';
 import { site } from '@/lib/site';
+import Count from '@/components/Count';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import Panels from '@/components/Panels';
@@ -40,7 +41,7 @@ export default async function Layout({ children }) {
               <Footer />
             </div>
             <Panels />
-            <Reveal />
+            <Reveal /><Count />
           </div>
         </Transition></Store>
       </body>

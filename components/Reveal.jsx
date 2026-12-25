@@ -25,18 +25,19 @@ export default function Reveal() {
   const path = usePathname();
   useEffect(() => {
     if (still()) return;
+    const phone = innerWidth < 761; // there, everything arrives before it is read
     const plan = new Map(), page = document.querySelector('.pg');
     for (const [find, frames, duration, easing, gap, wait = 0] of MOVES) {
       for (const el of page.querySelectorAll(find)) {
         if (el.getBoundingClientRect().top < innerHeight * 0.94) continue;
         if ([...plan.keys()].some((x) => x !== el && x.contains(el) && !x.matches('.day, .visit'))) continue; // moves with its parent
         const n = gap ? [...el.parentNode.children].indexOf(el) % 5 : 0;
-        plan.set(el, () => el.animate(frames, { duration, easing, delay: wait + n * gap, fill: 'backwards' }));
+        plan.set(el, () => el.animate(frames, { duration: phone ? duration * 0.6 : duration, easing, delay: phone ? n * gap * 0.4 : wait + n * gap, fill: 'backwards' }));
         el.dataset.wait = '';
       }
     }
     const show = (el) => { const go = plan.get(el); plan.delete(el); if (!go) return; delete el.dataset.wait; go(); };
-    const eye = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { eye.unobserve(e.target); show(e.target); } }), { rootMargin: '99999px 0px -9% 0px' }); // anything already scrolled past counts as seen
+    const eye = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { eye.unobserve(e.target); show(e.target); } }), { rootMargin: `99999px 0px ${phone ? 6 : -9}% 0px` }); // anything already scrolled past counts as seen
     [...plan.keys()].forEach((el) => eye.observe(el));
     // the colour of a section opens up as it arrives
     const wash = new IntersectionObserver((list) => list.forEach((e) => {

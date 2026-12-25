@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { count } from './Count';
 
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
@@ -24,11 +25,11 @@ export default function Store({ products, shop, collections, children }) {
 
   const say = useCallback((t) => { clearTimeout(timer.current); setToast(t); timer.current = setTimeout(() => setToast(''), 2600); }, []);
   // A bag line is one perfume, or a gift box of three with a note.
-  const add = useCallback((line, q = 1) => setBag((b) => {
+  const add = useCallback((line, q = 1) => { if (q > 0) count('bag', { slugs: line.slugs }); setBag((b) => {
     const i = b.findIndex((x) => same(x, line));
     if (i < 0) return q > 0 ? [...b, { ...line, q: Math.min(10, q) }] : b;
     return b.map((x, j) => (j === i ? { ...x, q: Math.min(10, x.q + q) } : x)).filter((x) => x.q > 0);
-  }), []);
+  }); }, []);
   const toggleWish = useCallback((s) => setWish((w) => (w.includes(s) ? w.filter((x) => x !== s) : [...w, s])), []);
 
   const value = useMemo(() => {

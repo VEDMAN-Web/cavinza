@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { deliveryFor, payChoices } from '@/lib/order';
 import { rupees } from '@/lib/site';
 import { deliveryText, Empty } from './BagPages';
+import { count } from './Count';
 import Lines from './Lines';
 import Rich from './Rich';
 import { useStore } from './Store';
@@ -28,6 +29,7 @@ export default function Checkout({ promise }) {
       const res = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: ref.current, pay, total: total + (delivery || 0), customer: Object.fromEntries(new FormData(form.current)), items: lines.map(({ slugs, note, q }) => ({ slugs, note, q })) }) });
       const out = await res.json();
       if (!res.ok) { setError(out); setBusy(false); return; }
+      count('order');
       router.push('/order/' + out.key);
       setTimeout(clearBag, 1500);
     } catch {

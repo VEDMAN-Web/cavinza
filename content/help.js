@@ -33,6 +33,7 @@ export const policies = {
       ['How we use it', 'Your details are used to confirm, pack and deliver your order, and to answer your questions about it.'],
       ['Who sees it', 'We share your address and phone number with the courier who brings your parcel. We do not sell customer information.'],
       ['What stays on your phone', 'Your bag and your saved perfumes are kept in your own browser. They do not reach us until you place an order, and clearing your browser data removes them.'],
+      ['Counting visits', 'We count how many people visit our pages, so that we can make them better. Your browser keeps a random number for this. It is not linked to your name or your phone number, we do not share it, and the counts are deleted after 13 months.'],
       ['Your choices', 'You can ask us to show you, correct or delete the information we hold about you. Send a message to +91 99982 43556 and we will take care of it.'],
     ] },
   terms: {

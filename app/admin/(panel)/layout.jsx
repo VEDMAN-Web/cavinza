@@ -1,6 +1,10 @@
+import { cookies } from 'next/headers';
+import { Suspense } from 'react';
 import { signedIn } from '@/lib/admin';
-import Nav from '@/components/admin/Nav';
+import { db } from '@/lib/db';
+import Shell from '@/components/admin/Shell';
 
 export default async function Layout({ children }) {
-  return <><a className="skip" href="#main">Skip to content</a><Nav me={await signedIn()} /><main id="main" className="w">{children}</main></>;
+  const me = await signedIn(), waiting = await db().collection('orders').countDocuments({ status: 'placed' }), narrow = (await cookies()).get('cavinza-menu')?.value === 'slim';
+  return <><a className="skip" href="#main">Skip to content</a><Suspense><Shell me={me} waiting={waiting} narrow={narrow}>{children}</Shell></Suspense></>;
 }

@@ -2,12 +2,13 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
-// Loads the latest orders when somebody comes back to the panel after using another app.
-export default function Fresh() {
+// Keeps the numbers on the screen up to date: every few seconds while somebody is looking, and at once when they come back.
+export default function Fresh({ every = 20 }) {
   const { refresh } = useRouter();
   useEffect(() => {
     const look = () => { if (document.visibilityState === 'visible') refresh(); };
+    const timer = setInterval(look, every * 1000);
     document.addEventListener('visibilitychange', look);
-    return () => document.removeEventListener('visibilitychange', look);
-  }, [refresh]);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', look); };
+  }, [refresh, every]);
 }
