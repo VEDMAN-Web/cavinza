@@ -1,0 +1,39 @@
+'use client';
+import { useState } from 'react';
+import { cloud, icon, keysOf } from '@/lib/scent';
+import { rupees, whatsapp } from '@/lib/site';
+import Icon from './Icon';
+import { altOf, Bottle, Scene } from './Pic';
+import { useStore } from './Store';
+import { flyToBag } from './motion';
+
+export function Ingredients({ p }) {
+  return <div className="orb" aria-hidden="true"><div className="cl on">{cloud(keysOf(p)).map((k, i) => <i key={i} className="ing" style={k.style}><b className={k.cls} /></i>)}</div></div>;
+}
+
+export function Gallery({ p }) {
+  const [view, setView] = useState(0), scene = p.slug === 'desert-angel' ? 'scene-story' : 'scene-collection';
+  const thumbs = [['Front of the bottle', <Bottle key="f" slug={p.slug} sizes="27px" />], ['Side of the bottle', <Bottle key="q" slug={p.slug} side sizes="27px" />], ['In a setting', <Scene key="s" className="cv2" name={scene} sizes="48px" />]];
+  return (
+    <div className="gal"><Ingredients p={p} />
+      {view === 2 ? <Scene className="cover" name={scene} alt={p.name + ' with the Cavinza collection'} /> : <Bottle key={view} slug={p.slug} side={view === 1} alt={altOf(p)} sizes="213px" fetchPriority="high" />}
+      <div className="th glass">{thumbs.map(([l, img], i) => <button key={l} className={i === view ? 'on' : ''} aria-label={l} aria-pressed={i === view} onClick={() => setView(i)}>{img}</button>)}</div>
+    </div>
+  );
+}
+
+export function Buy({ p, url }) {
+  const { add, setOpen, wish, toggleWish } = useStore(), [q, setQ] = useState(1), saved = wish.includes(p.slug);
+  const put = (e) => { flyToBag(e.currentTarget); add({ slugs: [p.slug] }, q); setTimeout(() => setOpen('bag'), 650); };
+  return (
+    <>
+      <div className="row" style={{ alignItems: 'baseline' }}><span style={{ fontSize: 24, fontWeight: 600, lineHeight: 1 }}>{rupees(p.price)}</span><span style={{ color: 'var(--mu)' }}>50 ml eau de parfum, inclusive of all taxes</span></div>
+      <div className="row" style={{ flexWrap: 'nowrap' }}>
+        <div className="qty glass"><button className="ic" aria-label="One less" disabled={q < 2} onClick={() => setQ(q - 1)}><Icon name="less" /></button><span aria-live="polite">{q}</span><button className="ic" aria-label="One more" disabled={q > 9} onClick={() => setQ(q + 1)}><Icon name="more" /></button></div>
+        <button className="btn bg full" disabled={!p.inStock} onClick={put}>{p.inStock ? 'Add to bag' : 'Sold out'}</button>
+      </div>
+      <div className="row"><button className="btn bo" style={{ flex: 1 }} aria-pressed={saved} onClick={() => toggleWish(p.slug)}>{saved ? 'Saved' : 'Save for later'}</button><a className="btn bo" style={{ flex: 1 }} href={whatsapp(`Hello Cavinza, I would like to order ${q} x ${p.name} (50 ml).\n${url}`)}>Order on WhatsApp</a></div>
+    </>
+  );
+}
+export const NoteIcons = ({ keys }) => <div className="gs" aria-hidden="true">{keys.map((k) => <i key={k} className={icon(k)} />)}</div>;

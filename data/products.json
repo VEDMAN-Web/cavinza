@@ -1,0 +1,963 @@
+[
+  {
+    "slug": "desert-angel",
+    "name": "Desert Angel",
+    "order": 1,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Warm",
+      "Sweet"
+    ],
+    "gender": "any",
+    "wear": "eve",
+    "short": "Golden warmth, sweet dates",
+    "line": "Golden warmth, irresistible sweetness.",
+    "description": "Desert Angel opens on warm spice, with cinnamon and nutmeg leading the way. Sweet dates and praline follow, softened by creamy tuberose, before vanilla, tonka bean and amberwood settle on the skin. It is rich without feeling heavy, and made for evenings when you would like to be remembered.",
+    "story": "The dates are what people notice. They sit in the middle of the perfume, sticky and golden, held up by [cinnamon](/perfumes/warm) on one side and [vanilla](/perfume-notes/vanilla) on the other. Myrrh and benzoin give the ending a resin glow, a little like the air after incense has burned out. Try it if you like sweet perfume and do not want to smell of cake.",
+    "wearIt": "Wear it from sunset onwards. It loves cool air, wool, silk and long dinners, and one spray is enough indoors. In May, keep it for air conditioned rooms.",
+    "pair": {
+      "slug": "nocturnal-essences",
+      "why": "It keeps the sweetness and swaps dates for toffee and dragon fruit, so it feels younger and louder."
+    },
+    "notes": {
+      "top": [
+        "Cinnamon",
+        "Nutmeg",
+        "Warm spices"
+      ],
+      "heart": [
+        "Sweet dates",
+        "Praline",
+        "Tuberose"
+      ],
+      "base": [
+        "Vanilla",
+        "Tonka bean",
+        "Benzoin",
+        "Myrrh",
+        "Amberwood"
+      ]
+    },
+    "look": {
+      "tint": "peach",
+      "top": [
+        "cinnamon",
+        "anise"
+      ],
+      "heart": [
+        "date",
+        "jasmine"
+      ],
+      "base": [
+        "vanilla",
+        "amber",
+        "wood"
+      ]
+    },
+    "seo": {
+      "title": "Desert Angel Perfume 50 ml: Dates, Cinnamon, Vanilla",
+      "description": "Cinnamon, sweet dates, praline and vanilla over amberwood. Desert Angel is a warm, sweet eau de parfum for evenings. See the notes and order 50 ml."
+    }
+  },
+  {
+    "slug": "midnight-reign",
+    "name": "Midnight Reign",
+    "order": 2,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Warm",
+      "Woody"
+    ],
+    "gender": "him",
+    "wear": "eve",
+    "short": "Grapefruit, spice, lavender",
+    "line": "Some scents whisper. This one commands.",
+    "description": "Midnight Reign is for people who own every room they walk into. Sharp grapefruit crackles against cinnamon, cardamom and nutmeg, then calm lavender takes over, while sandalwood, amber and dark licorice build slowly underneath. It suits a crisp shirt, a late dinner and a conversation that runs past midnight.",
+    "story": "Most evening perfumes for men go dark from the first second. Midnight Reign starts with a flash of grapefruit, and that is why the spice behind it feels so sharp. [Lavender](/perfume-notes/lavender) is the calm centre, clean and slightly herbal. Under it, [sandalwood](/perfume-notes/sandalwood), patchouli and licorice turn smooth and a little sweet. It is the most commanding perfume we make, so spray lightly the first time.",
+    "wearIt": "Made for dinners, late meetings and any evening with a jacket in it. Two sprays under the collar will do. In high summer, wait until the sun is down.",
+    "pair": {
+      "slug": "valore",
+      "why": "It has the same lavender and spice with tobacco and vanilla added, so it reads softer and warmer."
+    },
+    "notes": {
+      "top": [
+        "Grapefruit",
+        "Cinnamon",
+        "Cardamom",
+        "Nutmeg"
+      ],
+      "heart": [
+        "Lavender"
+      ],
+      "base": [
+        "Sandalwood",
+        "Amber",
+        "Vetiver",
+        "Patchouli",
+        "Licorice"
+      ]
+    },
+    "look": {
+      "tint": "sky",
+      "top": [
+        "bloodorange",
+        "cinnamon"
+      ],
+      "heart": [
+        "lavender"
+      ],
+      "base": [
+        "wood",
+        "amber"
+      ]
+    },
+    "seo": {
+      "title": "Midnight Reign Perfume for Men: Grapefruit and Spice",
+      "description": "Grapefruit, cinnamon and cardamom over lavender, sandalwood and licorice. Midnight Reign is a bold evening eau de parfum for men, in a 50 ml bottle."
+    }
+  },
+  {
+    "slug": "sweet-reveria",
+    "name": "Sweet Reveria",
+    "order": 3,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Sweet",
+      "Floral"
+    ],
+    "gender": "her",
+    "wear": "day",
+    "short": "Strawberry, marshmallow",
+    "line": "May cause compliments.",
+    "description": "Sweet Reveria is playful from the first spray. Pink apple and lemon sparkle over fresh blossom, then a cloud of marshmallow lands with strawberry and a little coconut. As it dries down, vanilla and raspberry sugar stay close to the skin. It makes a lovely gift for her, or for yourself, with no judgement from us.",
+    "story": "Marshmallow can go wrong quickly in a perfume. Here it is kept airy by pink apple, lemon and freesia, so the sweetness feels like spun sugar and never like syrup. Strawberry and coconut arrive after ten minutes. The last thing left on your scarf is [vanilla](/perfume-notes/vanilla) with a dusting of raspberry sugar. If you are new to perfume, or buying for someone who is, this is an easy first bottle.",
+    "wearIt": "A daytime sweet scent. College, brunch, birthdays and train journeys all suit it. Spray your hair ends lightly and the freesia lifts each time you move.",
+    "pair": {
+      "slug": "floreille",
+      "why": "It trades the marshmallow for gardenia and pear blossom, so you get a sweet floral with more flower in it."
+    },
+    "notes": {
+      "top": [
+        "Pink apple",
+        "Lemon",
+        "Freesia",
+        "Nectarine blossom"
+      ],
+      "heart": [
+        "Marshmallow",
+        "Strawberry",
+        "Coconut",
+        "Orange blossom"
+      ],
+      "base": [
+        "Vanilla",
+        "Raspberry sugar",
+        "Soft musk"
+      ]
+    },
+    "look": {
+      "tint": "pink",
+      "top": [
+        "blossom",
+        "lemon"
+      ],
+      "heart": [
+        "marshmallow",
+        "raspberry"
+      ],
+      "base": [
+        "vanilla",
+        "petalone"
+      ]
+    },
+    "seo": {
+      "title": "Sweet Reveria Perfume for Women: Marshmallow, Vanilla",
+      "description": "Pink apple, marshmallow, strawberry and vanilla in a light, playful eau de parfum for women. See the notes for Sweet Reveria and order your 50 ml."
+    }
+  },
+  {
+    "slug": "blue-velvet",
+    "name": "Blue Velvet",
+    "order": 4,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Fresh",
+      "Woody"
+    ],
+    "gender": "him",
+    "wear": "day",
+    "short": "Bergamot, cedar, sandalwood",
+    "line": "Smooth, blue and easy to love.",
+    "description": "Blue Velvet is as smooth as it sounds. Bright bergamot and lemon wake it up, cedarwood and soft lavender keep it clean, and creamy sandalwood with tonka bean and vanilla gives it depth. Fresh enough for the office and polished enough for the evening, it is an easy one to reach for every day.",
+    "story": "There are no tricks in Blue Velvet. Bergamot and lemon give you the clean, just-showered start, cedarwood keeps it dry, and creamy [sandalwood](/perfume-notes/sandalwood) with tonka bean stops it from smelling sharp. It behaves well around other people, which makes it our first suggestion for the office. It is also the safest gift for a man whose taste you do not know yet.",
+    "wearIt": "Any day of the week, any month of the year. Three sprays before work, one more if you are heading out afterwards. It copes well with heat.",
+    "pair": {
+      "slug": "salt-and-solace",
+      "why": "It has the same clean feeling with sea salt and sage in place of lemon and cedar."
+    },
+    "notes": {
+      "top": [
+        "Bergamot",
+        "Lemon"
+      ],
+      "heart": [
+        "Cedarwood",
+        "Soft lavender"
+      ],
+      "base": [
+        "Sandalwood",
+        "Tonka bean",
+        "Vanilla"
+      ]
+    },
+    "look": {
+      "tint": "sky",
+      "top": [
+        "lemon",
+        "lime"
+      ],
+      "heart": [
+        "wood",
+        "lavender"
+      ],
+      "base": [
+        "vanilla",
+        "wood"
+      ]
+    },
+    "seo": {
+      "title": "Blue Velvet Perfume for Men: Fresh Everyday EDP",
+      "description": "Bergamot, lemon and cedarwood over creamy sandalwood. Blue Velvet is a fresh eau de parfum for men that works for the office and the evening. 50 ml."
+    }
+  },
+  {
+    "slug": "floreille",
+    "name": "Floreille",
+    "order": 5,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Floral",
+      "Sweet"
+    ],
+    "gender": "her",
+    "wear": "day",
+    "short": "Pear, gardenia, jasmine",
+    "line": "A full bouquet, freshly cut.",
+    "description": "Floreille feels like walking past a flower stall just after the rain. Pear blossom opens it brightly, then white gardenia and jasmine come into full, creamy bloom. A spoon of brown sugar and a trace of patchouli keep it warm at the end. Wear it to brunch, to work, or on any day that needs more colour.",
+    "story": "Gardenia is a creamy flower, closer to [jasmine](/perfume-notes/jasmine) than to rose, and it does most of the talking here. Pear blossom keeps the opening bright and a little juicy. Then something unexpected happens at the end, when brown sugar and patchouli warm the petals up and turn a daytime floral into one you can take to dinner. It is cheerful, and it knows it.",
+    "wearIt": "Bright mornings, garden weddings and lunch with friends. It sits well with cotton and with colour. Two sprays in the day, three for the evening.",
+    "pair": {
+      "slug": "solstice",
+      "why": "It is a cooler floral, with lavender and orange blossom where Floreille has gardenia and sugar."
+    },
+    "notes": {
+      "top": [
+        "Pear blossom"
+      ],
+      "heart": [
+        "White gardenia",
+        "Jasmine"
+      ],
+      "base": [
+        "Brown sugar",
+        "Patchouli"
+      ]
+    },
+    "look": {
+      "tint": "pink",
+      "top": [
+        "pear",
+        "blossom"
+      ],
+      "heart": [
+        "jasmine",
+        "petalone"
+      ],
+      "base": [
+        "amber",
+        "jasmine"
+      ]
+    },
+    "seo": {
+      "title": "Floreille Perfume for Women: Gardenia, Jasmine, Pear",
+      "description": "Pear blossom, white gardenia and jasmine with a touch of brown sugar. Floreille is a bright floral eau de parfum for women, in a 50 ml pink label bottle."
+    }
+  },
+  {
+    "slug": "dark-atelier",
+    "name": "Dark Atelier",
+    "order": 6,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Woody",
+      "Warm"
+    ],
+    "gender": "him",
+    "wear": "eve",
+    "short": "Oud, sandalwood, cardamom",
+    "line": "Made by hand, worn after dark.",
+    "description": "Dark Atelier takes its mood from a workshop at night, with polished wood on the bench and one lamp still burning. Rosewood, cardamom and pepper lead, smooth oud and sandalwood fill the middle, and amber with tonka bean lingers long after. It is bold, a little mysterious, and best saved for evenings that matter.",
+    "story": "If you have only met [oud](/perfume-notes/oud) in heavy attars, this one may surprise you. It is smooth, dry and closer to polished furniture than to smoke. Cardamom and Chinese pepper open the door, [sandalwood](/perfume-notes/sandalwood) and vetiver sit beside the oud, and tonka bean with amber round off every corner. It wears close to the skin and rewards anyone who comes near enough to notice.",
+    "wearIt": "Evenings, cooler months and good company. It suits linen as well as a bandhgala. One spray on the chest and one on the wrist is plenty.",
+    "pair": {
+      "slug": "purple-euphoria",
+      "why": "It is oud again, lit up with saffron and sweet orange for a dressier mood."
+    },
+    "notes": {
+      "top": [
+        "Rosewood",
+        "Cardamom",
+        "Chinese pepper"
+      ],
+      "heart": [
+        "Oud",
+        "Sandalwood",
+        "Vetiver"
+      ],
+      "base": [
+        "Tonka bean",
+        "Vanilla",
+        "Amber"
+      ]
+    },
+    "look": {
+      "tint": "peach",
+      "top": [
+        "pepper",
+        "anise"
+      ],
+      "heart": [
+        "wood"
+      ],
+      "base": [
+        "vanilla",
+        "amber"
+      ]
+    },
+    "seo": {
+      "title": "Dark Atelier Perfume: Smooth Oud and Sandalwood EDP",
+      "description": "Rosewood, cardamom, smooth oud and sandalwood with amber. Dark Atelier is a woody eau de parfum for evenings. Read the notes and order 50 ml online."
+    }
+  },
+  {
+    "slug": "rush-hour",
+    "name": "Rush Hour",
+    "order": 7,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Floral",
+      "Sweet"
+    ],
+    "gender": "her",
+    "wear": "eve",
+    "short": "Peach, jasmine, vanilla",
+    "line": "Blink, and you will miss her.",
+    "description": "Rush Hour is the thrill of getting ready with the music up. Ripe peach, freesia and gardenia rush in together, then jasmine and rose turn up the heat with a pinch of coriander. Patchouli and vanilla settle into something warm and hard to forget. Spray it last, on your way out of the door.",
+    "story": "Peach is the hook. It is ripe and a little velvety, and it pulls freesia and gardenia along with it. The middle is [jasmine](/perfume-notes/jasmine) and [rose](/perfume-notes/rose) with a pinch of coriander, which is what stops it from being merely pretty. Patchouli and [vanilla](/perfume-notes/vanilla) hold the ending together. The label is black and the bottle is quiet. The perfume is neither.",
+    "wearIt": "A going-out perfume. Parties, concerts, sangeet nights and Fridays in general. Spray it before you dress so that it settles into the fabric.",
+    "pair": {
+      "slug": "twilight-kiss",
+      "why": "It is quieter and creamier, with almond and cocoa where Rush Hour has peach and patchouli."
+    },
+    "notes": {
+      "top": [
+        "Peach",
+        "Freesia",
+        "Gardenia"
+      ],
+      "heart": [
+        "Jasmine",
+        "Rose",
+        "Coriander"
+      ],
+      "base": [
+        "Patchouli",
+        "Vanilla",
+        "Vetiver"
+      ]
+    },
+    "look": {
+      "tint": "peach",
+      "top": [
+        "peony",
+        "blossom"
+      ],
+      "heart": [
+        "jasmine",
+        "rose"
+      ],
+      "base": [
+        "vanilla",
+        "wood"
+      ]
+    },
+    "seo": {
+      "title": "Rush Hour Perfume for Women: Peach, Jasmine, Vanilla",
+      "description": "Ripe peach, freesia, jasmine and vanilla with a pinch of coriander. Rush Hour is a sweet floral eau de parfum for women who are going out tonight. 50 ml."
+    }
+  },
+  {
+    "slug": "vermillion",
+    "name": "Vermillion",
+    "order": 8,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Warm",
+      "Woody"
+    ],
+    "gender": "any",
+    "wear": "eve",
+    "short": "Cardamom, rose, sandalwood",
+    "line": "Red, in scent form.",
+    "description": "Vermillion has the glow of a festival evening. Pink pepper and cardamom spark first, a deep rose follows with a pinch of cinnamon, and sandalwood carries it all the way home. It feels rooted in India yet entirely modern, and it sits just as well with silk as it does with denim.",
+    "story": "Vermillion is the red of sindoor and festival doorways, and the perfume follows the colour. Cardamom and pink pepper crackle first. A deep [rose](/perfume-notes/rose) comes next, warmed by cinnamon so that it never turns powdery. [Sandalwood](/perfume-notes/sandalwood) is the long, soft finish. Couples often end up sharing this bottle, because it leans neither way.",
+    "wearIt": "Navratri, Diwali, weddings and winter evenings. It is lovely on a silk dupatta or a wool shawl, though do test a corner of the fabric first.",
+    "pair": {
+      "slug": "aurelia",
+      "why": "It is another rose, dressed in saffron and amber for bigger occasions."
+    },
+    "notes": {
+      "top": [
+        "Pink pepper",
+        "Cardamom"
+      ],
+      "heart": [
+        "Rose",
+        "Cinnamon"
+      ],
+      "base": [
+        "Sandalwood",
+        "Amber"
+      ]
+    },
+    "look": {
+      "tint": "peach",
+      "top": [
+        "pepper",
+        "anise"
+      ],
+      "heart": [
+        "rose",
+        "cinnamon"
+      ],
+      "base": [
+        "wood",
+        "amber"
+      ]
+    },
+    "seo": {
+      "title": "Vermillion Unisex Perfume: Rose, Cardamom, Sandalwood",
+      "description": "Cardamom, pink pepper, deep rose and sandalwood. Vermillion is a warm unisex eau de parfum made for festivals and winter evenings. Order your 50 ml."
+    }
+  },
+  {
+    "slug": "valore",
+    "name": "Valore",
+    "order": 9,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Warm",
+      "Woody"
+    ],
+    "gender": "him",
+    "wear": "occ",
+    "short": "Lavender, tobacco, vanilla",
+    "line": "For the entrance, and the exit.",
+    "description": "Valore is confident without raising its voice. Lavender, cardamom and bergamot make a clean introduction, tobacco leaf and cinnamon add warmth and polish, and vanilla with sandalwood finishes the sentence. Wear it to a wedding, an interview, or any occasion where a first impression counts.",
+    "story": "Tobacco leaf in perfume has nothing to do with cigarettes. It smells like dried hay, honey and a wooden drawer, and in Valore it gives the clean [lavender](/perfume-notes/lavender) opening some history. Cinnamon and iris keep the middle elegant. [Vanilla](/perfume-notes/vanilla) and sandalwood make the ending easy to stand next to. It is the bottle we suggest for grooms, and for the friends who have to give the speech.",
+    "wearIt": "Weddings, interviews, anniversaries and any photograph you plan to keep. Two sprays an hour before you leave gives the vanilla time to arrive.",
+    "pair": {
+      "slug": "midnight-reign",
+      "why": "It is sharper and darker, with grapefruit and licorice in place of tobacco and vanilla."
+    },
+    "notes": {
+      "top": [
+        "Lavender",
+        "Cardamom",
+        "Bergamot",
+        "Artemisia"
+      ],
+      "heart": [
+        "Tobacco",
+        "Cinnamon",
+        "Iris",
+        "Cedarwood"
+      ],
+      "base": [
+        "Vanilla",
+        "Sandalwood",
+        "Amber",
+        "Musk"
+      ]
+    },
+    "look": {
+      "tint": "pink",
+      "top": [
+        "lavender",
+        "anise"
+      ],
+      "heart": [
+        "cinnamon",
+        "wood"
+      ],
+      "base": [
+        "vanilla",
+        "amber"
+      ]
+    },
+    "seo": {
+      "title": "Valore Perfume for Men: Lavender, Tobacco, Vanilla",
+      "description": "Lavender, cardamom, tobacco leaf and vanilla. Valore is a warm, polished eau de parfum for men, made for weddings and big days. Order your 50 ml bottle."
+    }
+  },
+  {
+    "slug": "purple-euphoria",
+    "name": "Purple Euphoria",
+    "order": 10,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Woody",
+      "Warm"
+    ],
+    "gender": "any",
+    "wear": "eve",
+    "short": "Orange, saffron, oud",
+    "line": "A little dramatic, on purpose.",
+    "description": "Purple Euphoria was made for dressing up. Sweet orange gives it a bright, juicy start, pink pepper and saffron add sparkle and spice, and deep oud wood keeps the night going. It is generous and a touch theatrical, so one or two sprays will carry you from the first song to the last.",
+    "story": "It has only four notes, and each one is easy to follow. Sweet orange is the juicy part. Pink pepper gives it fizz. [Saffron](/perfume-notes/saffron) brings a leathery warmth that you will recognise if you have ever opened a fresh box of kesar. Then [oud](/perfume-notes/oud) wood carries it for the rest of the night. Short recipe, big presence. Start with one spray and see how far it travels.",
+    "wearIt": "Receptions, parties and evenings when the outfit is already loud. Best in cooler air. It is strong enough to skip the second spray.",
+    "pair": {
+      "slug": "dark-atelier",
+      "why": "It is the calmer oud in the family, with cardamom and sandalwood and no fruit."
+    },
+    "notes": {
+      "top": [
+        "Sweet orange"
+      ],
+      "heart": [
+        "Pink pepper",
+        "Saffron"
+      ],
+      "base": [
+        "Oud wood"
+      ]
+    },
+    "look": {
+      "tint": "lilac",
+      "top": [
+        "orange"
+      ],
+      "heart": [
+        "pepper",
+        "saffron"
+      ],
+      "base": [
+        "wood",
+        "orange"
+      ]
+    },
+    "seo": {
+      "title": "Purple Euphoria Unisex Perfume: Orange, Saffron, Oud",
+      "description": "Sweet orange, pink pepper, saffron and oud wood. Purple Euphoria is a dramatic unisex eau de parfum for parties and receptions. See the notes for 50 ml."
+    }
+  },
+  {
+    "slug": "nocturnal-essences",
+    "name": "Nocturnal Essences",
+    "order": 11,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Warm",
+      "Sweet"
+    ],
+    "gender": "him",
+    "wear": "eve",
+    "short": "Dragon fruit, toffee, tonka",
+    "line": "The night, slowly poured.",
+    "description": "Nocturnal Essences starts where the day stops. Dragon fruit, crisp apple and a splash of cognac open the evening, cardamom, soft suede and toffee make it impossible to rush, and tonka bean with patchouli hums underneath. It is a deep, sweet perfume for cooler nights, long dinners and late dance floors.",
+    "story": "Dragon fruit is mostly water and a little tartness, so it makes a cool, clear opening. The cognac and apple behind it hint at where the evening is going. By the time you arrive, cardamom, suede and toffee have taken over, and tonka bean keeps them going. It is the sweetest perfume in our range for him, and it was made with dance floors in mind.",
+    "wearIt": "Nights out from October to February. Two sprays before you leave home. It is generous, so go easy in cars and small rooms.",
+    "pair": {
+      "slug": "desert-angel",
+      "why": "It is a drier, spicier sweetness, with dates and cinnamon in place of toffee and fruit."
+    },
+    "notes": {
+      "top": [
+        "Dragon fruit",
+        "Bergamot",
+        "Apple",
+        "Lavender",
+        "Cognac"
+      ],
+      "heart": [
+        "Cardamom",
+        "Suede",
+        "Toffee",
+        "Cedarwood"
+      ],
+      "base": [
+        "Tonka bean",
+        "Patchouli"
+      ]
+    },
+    "look": {
+      "tint": "lilac",
+      "top": [
+        "raspberry",
+        "lavender"
+      ],
+      "heart": [
+        "anise",
+        "wood"
+      ],
+      "base": [
+        "amber",
+        "wood"
+      ]
+    },
+    "seo": {
+      "title": "Nocturnal Essences Perfume for Men: Toffee and Spice",
+      "description": "Dragon fruit, apple, cardamom, suede and toffee over tonka bean. Nocturnal Essences is a sweet night out eau de parfum for men, in a 50 ml bottle."
+    }
+  },
+  {
+    "slug": "aurelia",
+    "name": "Aurelia",
+    "order": 12,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Warm",
+      "Floral"
+    ],
+    "gender": "any",
+    "wear": "occ",
+    "short": "Saffron, rose, amber",
+    "line": "Sunlight you can wear.",
+    "description": "Aurelia is named for gold, and it glows like it. Saffron and rose arrive together, rich and a little regal, then jasmine and patchouli deepen the colour while amber and musk shine quietly below. It feels made for silk, candles and long celebrations, and it is especially good on warm skin.",
+    "story": "[Saffron](/perfume-notes/saffron) and [rose](/perfume-notes/rose) is a classic pair, and it feels at home at a wedding. In Aurelia the saffron is dry and golden, the rose is full, and [jasmine](/perfume-notes/jasmine) with patchouli gives them depth. Then [amber](/perfume-notes/amber) and musk take over and stay close to the skin. It feels rich, and it stops short of heavy.",
+    "wearIt": "Made for silk, gold jewellery and long celebrations. It suits brides, grooms and guests alike. Spray the inner elbows and let the warmth do the rest.",
+    "pair": {
+      "slug": "vermillion",
+      "why": "It is a spicier rose, with cardamom and cinnamon, and it is easier to wear on an ordinary day."
+    },
+    "notes": {
+      "top": [
+        "Saffron",
+        "Rose"
+      ],
+      "heart": [
+        "Patchouli",
+        "Jasmine"
+      ],
+      "base": [
+        "Amber",
+        "Musk"
+      ]
+    },
+    "look": {
+      "tint": "butter",
+      "top": [
+        "saffron",
+        "rose"
+      ],
+      "heart": [
+        "jasmine",
+        "petalone"
+      ],
+      "base": [
+        "amber",
+        "rose"
+      ]
+    },
+    "seo": {
+      "title": "Aurelia Unisex Perfume: Saffron, Rose and Amber EDP",
+      "description": "Saffron, rose, jasmine and amber in a golden unisex eau de parfum. Aurelia is made for weddings and celebrations. Read the notes and order your 50 ml."
+    }
+  },
+  {
+    "slug": "twilight-kiss",
+    "name": "Twilight Kiss",
+    "order": 13,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Sweet",
+      "Floral"
+    ],
+    "gender": "her",
+    "wear": "eve",
+    "short": "Almond, jasmine, cocoa",
+    "line": "For the walk home.",
+    "description": "Twilight Kiss lives in the hour between day and night. Creamy almond is soft and a little flirtatious, jasmine sambac and tuberose bring the romance, and tonka bean with dark cocoa stays close like a secret. It is an easy choice for dates, anniversaries and evenings you would quite like to repeat.",
+    "story": "Almond and cocoa sound like dessert. On skin they come across as soft and slightly nutty, more like warm milk than chocolate cake. [Jasmine](/perfume-notes/jasmine) sambac, the same flower as mogra, gives the heart its glow, and tuberose adds a creamy hum. It is the most romantic perfume in the range. Wear it when you would like somebody to lean in.",
+    "wearIt": "Dates, anniversaries and small dinners. It stays close, so it works in quiet places. One spray behind each ear is the classic way to wear it.",
+    "pair": {
+      "slug": "rush-hour",
+      "why": "It is brighter and more playful, with ripe peach and freesia up front."
+    },
+    "notes": {
+      "top": [
+        "Almond"
+      ],
+      "heart": [
+        "Jasmine sambac",
+        "Tuberose"
+      ],
+      "base": [
+        "Tonka bean",
+        "Cocoa"
+      ]
+    },
+    "look": {
+      "tint": "lilac",
+      "top": [
+        "blossom",
+        "petalone"
+      ],
+      "heart": [
+        "jasmine"
+      ],
+      "base": [
+        "vanilla",
+        "blossom"
+      ]
+    },
+    "seo": {
+      "title": "Twilight Kiss Perfume for Women: Almond, Jasmine, Cocoa",
+      "description": "Creamy almond, jasmine sambac, tuberose and cocoa. Twilight Kiss is a soft, romantic eau de parfum for women, made for evenings and dates. 50 ml."
+    }
+  },
+  {
+    "slug": "soul-line",
+    "name": "Soul Line",
+    "order": 14,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Woody",
+      "Fresh"
+    ],
+    "gender": "any",
+    "wear": "day",
+    "short": "Juniper, iris, sandalwood",
+    "line": "Quiet, and very sure of itself.",
+    "description": "Soul Line is the calm one in the family. Crisp juniper and bergamot clear the air, powdery iris sits beside cedarwood, and sandalwood melts softly into the skin. People will notice you before they notice the perfume. Wear it on ordinary days, because those deserve something good too.",
+    "story": "Iris is the quiet hero. It smells cool, powdery and a little like good paper, and beside juniper and bergamot it gives you a perfume that feels freshly ironed. Cedarwood keeps the lines straight. [Sandalwood](/perfume-notes/sandalwood) and white musk soften them at the end. If strong perfume is usually too much for you, begin here.",
+    "wearIt": "Work, reading, temple visits, flights and slow Sundays. It is polite in shared spaces, so you can wear three sprays without a second thought.",
+    "pair": {
+      "slug": "blue-velvet",
+      "why": "It is just as easy to wear, with brighter citrus and a warmer finish."
+    },
+    "notes": {
+      "top": [
+        "Bergamot",
+        "Juniper"
+      ],
+      "heart": [
+        "Iris",
+        "Cedarwood"
+      ],
+      "base": [
+        "Sandalwood",
+        "White musk"
+      ]
+    },
+    "look": {
+      "tint": "sky",
+      "top": [
+        "lemon",
+        "berry"
+      ],
+      "heart": [
+        "lavender",
+        "wood"
+      ],
+      "base": [
+        "wood",
+        "jasmine"
+      ]
+    },
+    "seo": {
+      "title": "Soul Line Unisex Perfume: Iris, Juniper, Sandalwood",
+      "description": "Bergamot, juniper, iris and sandalwood. Soul Line is a calm, clean unisex eau de parfum for work and quiet days. See the notes and order your 50 ml."
+    }
+  },
+  {
+    "slug": "rose-mist",
+    "name": "Rose Mist",
+    "order": 15,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Floral",
+      "Fresh"
+    ],
+    "gender": "her",
+    "wear": "day",
+    "short": "Dewy rose, geranium, musk",
+    "line": "One rose, after the rain.",
+    "description": "Rose Mist is a rose with the windows open. Dewy petals and green leaves come first, then a true damask rose with a touch of geranium, and white musk leaves it clean and airy. If you have ever found rose perfumes too heavy, this is the one that may well change your mind.",
+    "story": "Many rose perfumes smell like potpourri or like gulkand. Rose Mist aims for the garden at six in the morning, when the petals are still wet and you can smell the leaves too. Geranium gives it a green, slightly minty edge. White musk keeps it light. It is the simplest way to find out whether you are a [rose](/perfume-notes/rose) person.",
+    "wearIt": "Mornings, summer days, pujas and the office. It is gentle, so carry the bottle and refresh it after lunch if you like.",
+    "pair": {
+      "slug": "floreille",
+      "why": "It is a fuller bouquet, with gardenia, jasmine and a warm sugar finish."
+    },
+    "notes": {
+      "top": [
+        "Rose petals",
+        "Green leaves"
+      ],
+      "heart": [
+        "Damask rose",
+        "Geranium"
+      ],
+      "base": [
+        "White musk",
+        "Light cedar"
+      ]
+    },
+    "look": {
+      "tint": "pink",
+      "top": [
+        "petalone",
+        "sage"
+      ],
+      "heart": [
+        "rose",
+        "peony"
+      ],
+      "base": [
+        "wood",
+        "petalone"
+      ]
+    },
+    "seo": {
+      "title": "Rose Mist Perfume for Women: Fresh Dewy Rose EDP",
+      "description": "Dewy rose petals, green leaves, geranium and white musk. Rose Mist is a light, fresh rose eau de parfum for women. Read the notes and order your 50 ml."
+    }
+  },
+  {
+    "slug": "solstice",
+    "name": "Solstice",
+    "order": 16,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Floral",
+      "Fresh"
+    ],
+    "gender": "her",
+    "wear": "day",
+    "short": "Lavender, orange blossom",
+    "line": "The longest day, bottled.",
+    "description": "Solstice is all daylight. Mandarin and neroli open with a squeeze of sunshine, cool lavender keeps it crisp, and orange blossom with jasmine brings the warmth. Vanilla and white musk give it somewhere soft to land. It is a good friend at work, on holidays and on weekends without a plan.",
+    "story": "[Lavender](/perfume-notes/lavender) usually turns up in perfume for men. Set beside orange blossom and [jasmine](/perfume-notes/jasmine), it does something else entirely, keeping a warm floral cool and upright. Mandarin and neroli give the first ten minutes their shine. Vanilla and white musk look after the last few hours. It smells confident without trying to smell sweet.",
+    "wearIt": "Long workdays that run into evenings. It is fresh enough for noon and warm enough for eight o'clock, so you can leave the house once.",
+    "pair": {
+      "slug": "rose-mist",
+      "why": "It is lighter and greener, for days when you want one flower and nothing else."
+    },
+    "notes": {
+      "top": [
+        "Mandarin",
+        "Neroli",
+        "Lavender"
+      ],
+      "heart": [
+        "Jasmine sambac",
+        "Orange blossom"
+      ],
+      "base": [
+        "Vanilla",
+        "White musk"
+      ]
+    },
+    "look": {
+      "tint": "butter",
+      "top": [
+        "orange",
+        "lavender"
+      ],
+      "heart": [
+        "blossom",
+        "jasmine"
+      ],
+      "base": [
+        "vanilla",
+        "petalone"
+      ]
+    },
+    "seo": {
+      "title": "Solstice Perfume for Women: Lavender, Orange Blossom",
+      "description": "Mandarin, lavender, orange blossom and vanilla. Solstice is a confident floral eau de parfum for women that goes from work to evening. 50 ml bottle."
+    }
+  },
+  {
+    "slug": "salt-and-solace",
+    "name": "Salt & Solace",
+    "order": 17,
+    "price": 999,
+    "inStock": true,
+    "families": [
+      "Fresh",
+      "Woody"
+    ],
+    "gender": "any",
+    "wear": "day",
+    "short": "Sea salt, grapefruit, sage",
+    "line": "Barefoot, by the water.",
+    "description": "Salt & Solace smells like a clean shoreline early in the morning. Grapefruit and soft, musky ambrette seeds open it gently, sea salt and red seaweed carry the breeze, and garden sage with driftwood and cedar dries it all down. It is calm and unfussy, and it feels at home on absolutely anyone who tries it.",
+    "story": "Salt has no smell of its own, so perfumers build it from things that remind you of the coast. Here it is red seaweed, sea spray and the faint warmth of driftwood in the sun. Grapefruit wakes it up. Ambrette seeds, which come from a cousin of the hibiscus, add a soft natural musk. It smells the way you feel ten minutes after reaching the sea at Daman.",
+    "wearIt": "Hot days, holidays, the gym bag and the monsoon. It stays fresh in humid weather. Three sprays, and one on your shirt collar.",
+    "pair": {
+      "slug": "soul-line",
+      "why": "It is the indoor version of the same calm, with iris and juniper in place of salt and sage."
+    },
+    "notes": {
+      "top": [
+        "Ambrette seeds",
+        "Grapefruit"
+      ],
+      "heart": [
+        "Sea salt",
+        "Red seaweed"
+      ],
+      "base": [
+        "Sage",
+        "Driftwood",
+        "Cedar"
+      ]
+    },
+    "look": {
+      "tint": "sky",
+      "top": [
+        "bloodorange",
+        "lemon"
+      ],
+      "heart": [
+        "salt"
+      ],
+      "base": [
+        "sage",
+        "wood"
+      ]
+    },
+    "seo": {
+      "title": "Salt & Solace Unisex Perfume: Sea Salt, Sage, Grapefruit",
+      "description": "Grapefruit, sea salt, seaweed, sage and driftwood. Salt & Solace is a calm, fresh unisex eau de parfum for hot Indian days. Order your 50 ml bottle."
+    }
+  }
+]

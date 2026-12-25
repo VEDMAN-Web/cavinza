@@ -1,0 +1,11 @@
+// Bottle pictures come in two sizes, so phones download the small one.
+export function Bottle({ slug, side = false, alt = '', sizes = '110px', ...rest }) {
+  const f = `/img/${slug}${side ? '-q' : ''}`;
+  return <img src={`${f}.webp`} srcSet={`${f}-240.webp 240w, ${f}.webp 540w`} sizes={sizes} width="540" height="945" alt={alt} {...rest} />;
+}
+const SIZE = { 'scene-collection': [1800, 1000], 'scene-gift': [1500, 1100], 'scene-story': [1100, 1350], 'scene-trio': [1680, 1050] };
+export function Scene({ name, alt = '', sizes = '(max-width: 760px) 100vw, 600px', ...rest }) {
+  const [w, h] = SIZE[name];
+  return <img src={`/img/${name}.webp`} srcSet={`/img/${name}-760.webp 760w, /img/${name}.webp ${w}w`} sizes={sizes} width={w} height={h} alt={alt} {...rest} />;
+}
+export const altOf = (p) => `${p.name} eau de parfum 50 ml bottle by Cavinza`;

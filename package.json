@@ -1,0 +1,24 @@
+{
+  "name": "cavinza",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.js",
+    "orders": "node --env-file-if-exists=.env.local scripts/orders.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "hyphen": "^1.14.1",
+    "mongodb": "^8.0.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

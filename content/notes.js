@@ -1,0 +1,48 @@
+// Perfume note guides. `match` is the word looked up in each perfume's list of notes.
+export const notes = [
+  { slug: 'vanilla', name: 'Vanilla', match: 'vanilla', icon: 'vanilla', tint: 'butter',
+    smells: 'Real vanilla is less like ice cream than people expect. It is warm and creamy, with something dark in it that recalls dried fruit and old wood.',
+    does: 'Perfumers put it in the base because it is heavy and slow to leave. It rounds off sharp edges, makes spice feel friendly and gives flowers a longer goodbye. If a perfume seems comforting and you cannot say why, there is usually vanilla in it.',
+    choose: 'For vanilla you can smell from the start, go to [Sweet Reveria](/perfumes/sweet-reveria). For vanilla that arrives late and stays for the evening, [Desert Angel](/perfumes/desert-angel) and [Valore](/perfumes/valore) are better guides.',
+    title: 'Vanilla Perfume: What It Smells Like, What to Buy', description: 'What vanilla really smells like in perfume, why it lasts, and which Cavinza vanilla perfumes suit day, evening and gifting. Compare notes and choose.' },
+  { slug: 'sandalwood', name: 'Sandalwood', match: 'sandalwood', icon: 'wood', tint: 'peach',
+    smells: 'Creamy, milky and softly sweet, with none of the scratch that some woods have. If you grew up with chandan at home, you know it already.',
+    does: 'Sandalwood is a peacemaker. It sits at the bottom of a perfume and smooths whatever is above it, so citrus feels less sharp and rose feels less powdery. It stays near the skin and suits every age.',
+    choose: '[Dark Atelier](/perfumes/dark-atelier) places it next to oud. [Vermillion](/perfumes/vermillion) wraps it in rose and cardamom. For an everyday version, [Blue Velvet](/perfumes/blue-velvet) and [Soul Line](/perfumes/soul-line) keep it clean and light.',
+    title: 'Sandalwood Perfume: Creamy Woods for Every Day', description: 'Sandalwood is creamy, calm and close to the skin. Learn what it does in a perfume and see every Cavinza scent that uses it, for men and for women.' },
+  { slug: 'rose', name: 'Rose', match: 'rose', exclude: ['rosewood', 'tuberose'], icon: 'rose', tint: 'pink',
+    smells: 'It depends on the hour. A fresh rose is green, dewy and almost lemony. A rose at night is deep, jammy and a little spicy. Perfume can give you either one.',
+    does: 'Rose usually lives in the heart of a perfume, where it decides the mood. Put it with green leaves and it feels like morning. Put it with saffron or cinnamon and it is ready for a wedding.',
+    choose: 'Begin with [Rose Mist](/perfumes/rose-mist) for the morning kind. For the evening kind, try [Vermillion](/perfumes/vermillion) with cardamom or [Aurelia](/perfumes/aurelia) with saffron and amber. [Rush Hour](/perfumes/rush-hour) hides its rose behind ripe peach.',
+    title: 'Rose Perfume: Fresh, Spicy and Everything Between', description: 'Fresh dewy rose or deep spicy rose? Learn how rose behaves in perfume and compare every Cavinza rose perfume for women, men and anyone who loves gulab.' },
+  { slug: 'jasmine', name: 'Jasmine', match: 'jasmine', icon: 'jasmine', tint: 'sky',
+    smells: 'Sweet, warm and a little heady, like a mogra gajra at the end of an evening. There is fruit in it, and a trace of tea.',
+    does: 'Jasmine gives a perfume its glow. It opens fully after ten minutes, when the top notes have gone, and it makes everything around it feel more alive. Jasmine sambac is the variety we call mogra in India.',
+    choose: '[Twilight Kiss](/perfumes/twilight-kiss) is the softest, with almond and cocoa. [Floreille](/perfumes/floreille) pairs it with gardenia for daytime, [Solstice](/perfumes/solstice) cools it with lavender, and [Aurelia](/perfumes/aurelia) adds saffron.',
+    title: 'Jasmine Perfume: Mogra Scents for Day and Evening', description: 'Jasmine sambac is the mogra you already know. See how it smells in perfume and compare the Cavinza jasmine perfumes made for day, evening and weddings.' },
+  { slug: 'oud', name: 'Oud', match: 'oud', icon: 'amber', tint: 'lilac',
+    smells: 'Deep, resinous and woody, sometimes sweet and sometimes smoky. It comes from agarwood, the dark heartwood that some trees form as they age and heal.',
+    does: 'Oud has weight. It slows a perfume down and gives it presence, so a small amount is enough. Modern perfumes tend to blend it with softer woods or fruit, which makes it far easier to wear than a pure attar.',
+    choose: 'New to oud? [Dark Atelier](/perfumes/dark-atelier) is smooth and dry, softened by sandalwood and tonka bean. If you want a perfume that arrives before you do, [Purple Euphoria](/perfumes/purple-euphoria) lights its oud with sweet orange and saffron.',
+    title: 'Oud Perfume Explained, With Easy Ones to Start On', description: 'What oud smells like, where it comes from and how to wear it without overdoing it. Compare two Cavinza oud perfumes that are easy for beginners.' },
+  { slug: 'saffron', name: 'Saffron', match: 'saffron', icon: 'saffron', tint: 'peach',
+    smells: 'Open a new box of kesar and breathe in. It is dry, warm and slightly leathery, with a honeyed edge and a hint of hay.',
+    does: 'In perfume, saffron adds colour more than sweetness. It makes rose feel royal and oud feel polished. It appears early, then lingers as a warm thread through the whole perfume.',
+    choose: '[Aurelia](/perfumes/aurelia) opens with saffron and rose, and it suits weddings beautifully. [Purple Euphoria](/perfumes/purple-euphoria) places saffron in the heart, between pink pepper and oud, for something bolder.',
+    title: 'Saffron Perfume: Kesar Scents for Weddings', description: 'Saffron, or kesar, smells dry, warm and golden in perfume. See how it works with rose and oud, and compare the Cavinza saffron perfumes for occasions.' },
+  { slug: 'amber', name: 'Amber', match: 'amber', icon: 'amber', tint: 'butter',
+    smells: 'Warm, golden and slightly sweet, like sunlight on polished wood. Amber is a blend, usually of resins and vanilla, and it is named after the colour of the stone.',
+    does: 'Amber is what makes a perfume glow in the last few hours. It holds lighter notes in place, softens spice and feels wonderful in cool weather. In strong heat it can feel heavy, so use less.',
+    choose: '[Aurelia](/perfumes/aurelia) is the brightest amber we make. [Desert Angel](/perfumes/desert-angel) sweetens it with dates, [Midnight Reign](/perfumes/midnight-reign) sharpens it with spice, and [Dark Atelier](/perfumes/dark-atelier) keeps it dry.',
+    title: 'Amber Perfume: Warm Scents for Evening and Winter', description: 'Amber is a warm blend of resins and vanilla that glows late in a perfume. Learn when to wear it and compare Cavinza amber perfumes for him and her.' },
+  { slug: 'lavender', name: 'Lavender', match: 'lavender', icon: 'lavender', tint: 'lilac',
+    smells: 'Clean, herbal and cool, somewhere between fresh laundry and a garden after watering. Good lavender has a faint sweetness at the end.',
+    does: 'It brings order. Lavender keeps sweet perfumes tidy and gives spice a calm centre. It has a long history in perfume for men, and it works just as well beside orange blossom.',
+    choose: 'For him, [Midnight Reign](/perfumes/midnight-reign) sets it among spice and [Valore](/perfumes/valore) beside tobacco and vanilla. For her, [Solstice](/perfumes/solstice) places it with jasmine. [Blue Velvet](/perfumes/blue-velvet) uses only a touch.',
+    title: 'Lavender Perfume for Men and Women, Explained', description: 'Lavender is clean, herbal and calm. See what it does in a perfume and compare the Cavinza lavender perfumes for men and women, from fresh to spicy.' },
+];
+export const noteBySlug = Object.fromEntries(notes.map((n) => [n.slug, n]));
+
+const has = (name, n) => { const v = name.toLowerCase(); return v.includes(n.match) && !(n.exclude || []).some((x) => v.includes(x)); };
+export const noteFor = (name) => notes.find((n) => has(name, n));
+export const usesNote = (p, n) => [...p.notes.top, ...p.notes.heart, ...p.notes.base].some((x) => has(x, n));
