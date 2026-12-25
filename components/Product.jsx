@@ -9,7 +9,7 @@ import { useStore } from './Store';
 import { flyToBag } from './motion';
 
 export function Ingredients({ p }) {
-  return <div className="orb" aria-hidden="true"><div className="cl on">{cloud(keysOf(p)).map((k, i) => <i key={i} className="ing" style={k.style}><b className={k.cls} /></i>)}</div></div>;
+  return <div className="orb" aria-hidden="true"><div className="cl on">{cloud(keysOf(p)).map((k, i) => <i key={i} className="ing" style={k.style}><b><u className={k.cls} /></b></i>)}</div></div>;
 }
 
 export function Gallery({ p }) {

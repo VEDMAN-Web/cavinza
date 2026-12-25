@@ -19,7 +19,7 @@ export function flyToBag(from) {
 
 // Holds a bottle on screen while the next page loads, then lands it in that page's picture.
 export function holdBottle(link) {
-  const img = link.closest('.pc,.hero,.bagl li')?.querySelector('.im img.f, .hb img.on, .im img'), f = flyer();
+  const img = link.closest('.pc,.hero,.bagl li')?.querySelector('.im img.f, .hb .on img, .im img'), f = flyer();
   if (!img || !f) return null;
   const r = img.getBoundingClientRect();
   load(f, img, r);

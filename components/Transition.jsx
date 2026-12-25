@@ -9,10 +9,10 @@ export default function Transition({ children }) {
 
   const lift = () => {
     if (!after.current) return;
-    const { land, guard } = after.current;
+    const { land, guard, full } = after.current;
     after.current = null; clearTimeout(guard);
     land?.();
-    veil.current.animate([{ opacity: 1, clipPath: 'circle(200% at 50% 50%)' }, { opacity: 0, clipPath: 'circle(200% at 50% 50%)' }], { duration: 480, easing: 'ease-out', fill: 'forwards' });
+    veil.current.animate([{ opacity: 1, transform: full }, { opacity: 0, transform: full }], { duration: 480, easing: 'ease-out', fill: 'forwards' });
   };
   useEffect(() => { requestAnimationFrame(() => requestAnimationFrame(lift)); }, [path]);
 
@@ -23,9 +23,9 @@ export default function Transition({ children }) {
     e.preventDefault();
     if (after.current) return;
     const land = /^\/perfumes\/[^?]+$/.test(a.getAttribute('href')) ? holdBottle(a) : null;
-    const r = a.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2, far = Math.hypot(innerWidth, innerHeight);
-    veil.current.animate([{ opacity: 1, clipPath: `circle(0px at ${x}px ${y}px)` }, { opacity: 1, clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
-    after.current = { land, guard: setTimeout(lift, 6000) }; // never leave the page covered if loading fails
+    const r = a.getBoundingClientRect(), x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2, full = `translate(${x}px, ${y}px) scale(${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / 95})`;
+    veil.current.animate([{ opacity: 1, transform: `translate(${x}px, ${y}px) scale(0)` }, { opacity: 1, transform: full }], { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+    after.current = { land, full, guard: setTimeout(lift, 6000) }; // never leave the page covered if loading fails
     setTimeout(() => router.push(a.getAttribute('href')), 400);
   };
   return <div onClickCapture={click}>{children}<div className="veil" ref={veil} aria-hidden="true" /><img className="fly" alt="" aria-hidden="true" /></div>;

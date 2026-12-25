@@ -31,7 +31,9 @@ body{margin:0;background:#FFFBFC}
 .dk.pe::before{background:radial-gradient(50% 90% at 92% 16%,#FBF0C9 0,transparent 72%),radial-gradient(50% 90% at 4% 85%,#FAD8E1 0,transparent 72%),#FEEADD}
 .dk.bl::before{background:radial-gradient(50% 90% at 90% 18%,#FFE5D2 0,transparent 72%),radial-gradient(50% 90% at 4% 85%,#E4DBFA 0,transparent 72%),#FCE3EA}
 .top.dk::before{-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
-.glass{background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 #fff,var(--sh)}
+/* the live blur is costly, so only what floats over the page (header, bag, search) really blurs */
+.glass{background:var(--gl);border:1px solid var(--gb);box-shadow:inset 0 1px 0 #fff,var(--sh)}
+.glass:is(.hdr,.drw,.srch){-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
 .foil{color:var(--ac)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end;margin-bottom:26px}
 .stack{display:flex;flex-direction:column;gap:16px}
@@ -83,8 +85,8 @@ body{margin:0;background:#FFFBFC}
 .g-saffron{background-position:100% 100.000%}
 .g{display:block;width:100%;height:100%;background-size:600% 400%;filter:drop-shadow(0 8px 8px rgba(92,52,102,.2))}
 /* header */
-.bar{text-align:center;font-size:13.5px;padding:7px 20px;color:var(--tx);background:linear-gradient(90deg,#FBDDE5,#FDE8DA,#FBF1D0,#E2EDFB,#EADFFA,#FBDDE5);background-size:300% 100%;animation:barm 24s linear infinite}
-@keyframes barm{to{background-position:-300% 0}}
+.bar{position:relative;isolation:isolate;overflow:hidden;text-align:center;font-size:13.5px;padding:7px 20px;color:var(--tx)}.bar::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:600%;background:linear-gradient(90deg,#FBDDE5,#FDE8DA,#FBF1D0,#E2EDFB,#EADFFA,#FBDDE5);background-size:50% 100%;animation:barm 24s linear infinite}
+@keyframes barm{to{transform:translateX(-50%)}}
 .hdr{position:sticky;top:10px;z-index:30;margin:10px auto 0;width:calc(100% - 48px);max-width:1160px;height:60px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 10px 0 20px;background:rgba(255,252,253,.94)}
 .hdr .logo img{height:40px;width:auto;transition:transform .5s var(--spring)}.hdr .logo:hover img{transform:scale(1.04) rotate(-1deg)}
 .nav{display:flex;height:100%;align-items:stretch;gap:0;position:relative}
@@ -103,30 +105,35 @@ body{margin:0;background:#FFFBFC}
 @keyframes pop2{from{transform:scale(0)}}
 .mob{display:none!important}
 /* hero */
-.hero{position:relative;margin-top:-70px;padding:92px 0 22px;overflow:hidden;isolation:isolate;transition:--h1 .8s ease,--h2 .8s ease,--h3 .8s ease;background:linear-gradient(180deg,color-mix(in srgb,var(--h1) 55%,#fff),color-mix(in srgb,var(--h2) 45%,#fff) 70%,#FFFBFC)}
-.mesh{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
-.mesh i{position:absolute;border-radius:50%;filter:blur(50px)}
-.mesh i:nth-child(1){left:36%;top:-12%;width:46%;height:92%;background:var(--h1);animation:dr1 17s ease-in-out infinite}
-.mesh i:nth-child(2){left:-8%;top:22%;width:42%;height:80%;background:var(--h3);animation:dr2 21s ease-in-out infinite}
-.mesh i:nth-child(3){right:-8%;top:20%;width:40%;height:84%;background:var(--h2);animation:dr1 23s ease-in-out infinite reverse}
-@keyframes dr1{50%{transform:translate(5%,8%) scale(1.1)}}@keyframes dr2{50%{transform:translate(8%,-7%) scale(1.08)}}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-@keyframes wipe{from{clip-path:inset(-10% 100% -20% 0);transform:translateX(-14px)}to{clip-path:inset(-10% -5% -20% 0)}}
+.hero{position:relative;margin-top:-70px;padding:92px 0 22px;overflow:hidden;isolation:isolate}
+/* every perfume has its own background. The new one fades in over the old one, which costs far less than recolouring one. */
+.mesh{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;transition:opacity 0s .8s,visibility 0s .8s;background:#FFFBFC 0 0/100% 100%}
+.mesh.on{visibility:visible;opacity:1;z-index:0;transition:opacity .8s ease}
+/* drawn by scripts/skies.js */
+.sky-pink{background-image:url(/img/sky-pink.webp)}.sky-lilac{background-image:url(/img/sky-lilac.webp)}.sky-sky{background-image:url(/img/sky-sky.webp)}.sky-butter{background-image:url(/img/sky-butter.webp)}.sky-peach{background-image:url(/img/sky-peach.webp)}
+@media (max-width:760px){.sky-pink{background-image:url(/img/sky-pink-m.webp)}.sky-lilac{background-image:url(/img/sky-lilac-m.webp)}.sky-sky{background-image:url(/img/sky-sky-m.webp)}.sky-butter{background-image:url(/img/sky-butter-m.webp)}.sky-peach{background-image:url(/img/sky-peach-m.webp)}}
+.mesh,.bed,.hb span{will-change:opacity}.next:is(.mesh,.bed,.hb span){visibility:visible}
+.hero canvas{position:absolute;top:0;left:50%;translate:-50%;width:min(100%,900px);height:100%;z-index:1;pointer-events:none}
+@keyframes wipe{from{opacity:0;transform:translateX(-26px)}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 .stage{position:relative;height:474px;z-index:2}
 .orb{position:absolute;left:50%;top:0;width:0;height:100%;perspective:900px}
+.bed{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}.bed.on{opacity:1;visibility:visible;transition:opacity .6s}.bed:not(.on) .halo{animation-play-state:paused}
 .halo{position:absolute;left:-168px;top:52px;width:336px;height:336px;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.95),rgba(255,255,255,.3) 46%,rgba(255,255,255,.1) 70%);box-shadow:inset 0 0 40px rgba(255,255,255,.85),inset -18px -22px 50px color-mix(in srgb,var(--h1) 70%,transparent);animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.045)}}
 .disc{position:absolute;left:-150px;bottom:16px;width:300px;height:58px;border-radius:50%;background:radial-gradient(50% 46% at 50% 44%,#fff,color-mix(in srgb,var(--h1) 45%,#fff) 70%,color-mix(in srgb,var(--h1) 85%,#fff));box-shadow:0 10px 0 -1px color-mix(in srgb,var(--h1) 82%,#d9b3c4),0 34px 40px -14px rgba(92,52,102,.38)}
 .hb{position:absolute;left:-150px;bottom:40px;width:300px;height:372px;display:grid;place-items:end center;z-index:3;transform:rotateY(calc(var(--px,0)*9deg)) rotateX(calc(var(--py,0)*-5deg));transform-style:preserve-3d}
-.hb img{grid-area:1/1;height:372px;width:auto;opacity:0;transform:translateY(-34px) scale(.86) rotate(5deg);transition:opacity .24s,transform .34s cubic-bezier(.5,0,.8,.4);filter:drop-shadow(0 18px 14px rgba(92,52,102,.3))}
-.hb img.on{opacity:1;transform:none;transition:opacity .32s .2s,transform .78s var(--spring) .2s}
-.ing{position:absolute;left:0;top:47%;width:calc(var(--s)*1px);height:calc(var(--s)*1px);margin:calc(var(--s)*-.5px) 0 0 calc(var(--s)*-.5px);z-index:var(--l,1);translate:calc(var(--px,0)*var(--z)*20px) calc(var(--py,0)*var(--z)*14px);transform:translate(0,-150px) rotate(calc(var(--r)*1deg + 220deg)) scale(0);opacity:0;transition:transform .34s cubic-bezier(.5,-.1,.8,.6) calc(var(--dl)*.3),opacity .12s calc(.22s + var(--dl)*.3);pointer-events:none}
-.cl.on .ing{transform:translate(calc(var(--x)*var(--sx,1)*1px),calc(var(--y)*var(--sy,1)*1px)) rotate(calc(var(--r)*1deg));opacity:1;transition:transform .9s cubic-bezier(.2,1.25,.4,1) calc(.26s + var(--dl)*.8),opacity .24s calc(.26s + var(--dl)*.8)}
-.ing .g{animation:bob calc(5s + var(--z)*1.4s) ease-in-out calc(var(--z)*-2.3s) infinite;filter:drop-shadow(0 10px 9px rgba(92,52,102,.24)) blur(var(--bl,0))}
+/* the wrapper moves and the picture inside keeps its shadow, so the shadow is drawn once instead of on every frame */
+.hb span{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(-34px) scale(.86) rotate(5deg);transition:opacity .24s,transform .34s cubic-bezier(.5,0,.8,.4),visibility 0s .34s}
+.hb span.on{opacity:1;visibility:visible;transform:none;transition:opacity .32s .2s,transform .78s var(--spring) .2s}
+.hb img{height:372px;width:auto;filter:drop-shadow(0 18px 14px rgba(92,52,102,.3))}
+.ing{position:absolute;left:0;top:47%;width:calc(var(--s)*1px);height:calc(var(--s)*1px);margin:calc(var(--s)*-.5px) 0 0 calc(var(--s)*-.5px);z-index:var(--l,1);translate:calc(var(--px,0)*var(--z)*20px) calc(var(--py,0)*var(--z)*14px);transform:translate(0,-150px) rotate(calc(var(--r)*1deg + 220deg)) scale(0);opacity:0;transition:transform .34s cubic-bezier(.5,-.1,.8,.6) calc(var(--dl)*.3),opacity .12s calc(.22s + var(--dl)*.3),visibility 0s calc(.36s + var(--dl)*.3);visibility:hidden;pointer-events:none}
+.cl.on .ing{transform:translate(calc(var(--x)*var(--sx,1)*1px),calc(var(--y)*var(--sy,1)*1px)) rotate(calc(var(--r)*1deg));opacity:1;visibility:visible;transition:transform .9s cubic-bezier(.2,1.25,.4,1) calc(.26s + var(--dl)*.8),opacity .24s calc(.26s + var(--dl)*.8)}
+.ing b{display:block;width:100%;height:100%;animation:bob calc(5s + var(--z)*1.4s) ease-in-out calc(var(--z)*-2.3s) infinite}.cl:not(.on) .ing b{animation-play-state:paused}
+.ing .g{filter:drop-shadow(0 10px 9px rgba(92,52,102,.24)) blur(var(--bl,0))}
 @keyframes bob{50%{transform:translateY(-11px) rotate(7deg)}}
 .swa>*{animation:swa .4s var(--ease) calc(.06s + var(--n,0)*.04s) backwards}.swb>*{animation:swb .4s var(--ease) calc(.06s + var(--n,0)*.04s) backwards}
-@keyframes swa{from{opacity:0;transform:translateY(14px);filter:blur(5px)}}@keyframes swb{from{opacity:0;transform:translateY(14px);filter:blur(5px)}}
+@keyframes swa{from{opacity:0;transform:translateY(14px)}}@keyframes swb{from{opacity:0;transform:translateY(14px)}}
 .price{font-weight:600;font-size:18px}
 .hero[data-hold] .dots .on i{animation-play-state:paused}
 @keyframes prog{to{transform:scaleX(1)}}
@@ -156,10 +163,11 @@ body{margin:0;background:#FFFBFC}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .pic:hover img{transform:scale(1.035)}
 /* scent through the day */
-.day{position:relative;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;padding:28px 34px 26px;transition:--h1 .8s,--h2 .8s,--h3 .8s;background:radial-gradient(60% 90% at 76% 30%,var(--h1),transparent 74%),radial-gradient(50% 80% at 10% 90%,var(--h3),transparent 74%),var(--h2)}
+.day{position:relative;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;padding:28px 34px 26px;isolation:isolate}
+.day>.sky{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 0s .8s;background:radial-gradient(60% 90% at 76% 30%,var(--h1),transparent 74%),radial-gradient(50% 80% at 10% 90%,var(--h3),transparent 74%),var(--h2)}.day>.sky.on{opacity:1;z-index:-1;transition:opacity .8s}
 .dst{position:relative;height:330px}
 .dst .bt0{position:absolute;left:50%;bottom:6px;height:270px;width:auto;max-width:none;margin-left:-77px;z-index:2;filter:drop-shadow(0 16px 14px rgba(92,52,102,.3))}
-.dst .ing{top:50%;left:50%;transition:transform .8s var(--spring) var(--dl),opacity .4s var(--dl)}
+.dst .ing{top:50%;left:50%;transition:transform .8s var(--spring) var(--dl),opacity .4s var(--dl),visibility 0s calc(.4s + var(--dl))}
 .dst .cl.on .ing{transition:transform .95s cubic-bezier(.2,1.25,.4,1) calc(.2s + var(--dl)),opacity .3s calc(.2s + var(--dl))}
 .scr{position:relative;grid-column:1/-1;margin-top:4px}
 .scr input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab;display:block;position:relative;z-index:2}
@@ -211,7 +219,7 @@ body{margin:0;background:#FFFBFC}
 .gal{position:relative;border-radius:26px;height:480px;overflow:hidden;background:radial-gradient(46% 46% at 50% 46%,#fff,transparent 80%),radial-gradient(90% 80% at 78% 12%,var(--h3),transparent 74%),linear-gradient(160deg,var(--h1),var(--h2));box-shadow:inset 0 0 0 1px #fff,var(--sh)}
 .gal>img{position:absolute;left:50%;bottom:34px;height:372px;width:auto;max-width:none;translate:-50% 0;z-index:3;filter:drop-shadow(0 20px 16px rgba(92,52,102,.32));animation:gin .8s var(--spring) backwards}
 .gal>img.cover{inset:0;left:0;width:100%;height:100%;object-fit:cover;translate:none;z-index:6;filter:none;animation:gco .6s var(--ease) backwards}
-@keyframes gin{from{opacity:0;transform:translateY(24px) scale(.9)}}@keyframes gco{from{clip-path:circle(0 at 50% 60%)}to{clip-path:circle(100% at 50% 60%)}}
+@keyframes gin{from{opacity:0;transform:translateY(24px) scale(.9)}}@keyframes gco{from{opacity:0;transform:scale(1.07)}}
 .gal .orb{z-index:2;top:16px}.gal .cl .ing{--k:1}
 .gal .cl.on .ing{animation:burst 1.2s cubic-bezier(.2,1.25,.4,1) calc(.3s + var(--dl)) backwards}
 @keyframes burst{from{opacity:0;transform:translate(0,-130px) rotate(200deg) scale(0)}}
@@ -289,23 +297,22 @@ body{margin:0;background:#FFFBFC}
 .ft li a{display:inline-flex;align-items:center;min-height:32px;color:var(--mu);transition:.25s}.ft li a:hover{color:var(--ac);transform:translateX(4px)}
 .ft b{font:400 17px/1.3 'Hedvig Letters Serif',Georgia,serif;display:block;margin-bottom:6px}
 /* overlays */
-.ov{position:fixed;inset:0;z-index:60;background:rgba(233,214,235,.5)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:fade .3s backwards}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(240,226,242,.76)!important;animation:fade .3s backwards}
 @keyframes fade{from{opacity:0}}
-.drw{position:fixed;z-index:61;top:10px;right:10px;bottom:10px;width:min(392px,calc(100% - 20px));border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;background:rgba(255,252,253,.9)!important;animation:drw .6s cubic-bezier(.2,1.1,.4,1) backwards}
+.drw{position:fixed;z-index:61;top:10px;right:10px;bottom:10px;width:min(392px,calc(100% - 20px));border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;background:rgba(255,252,253,.84)!important;animation:drw .6s cubic-bezier(.2,1.1,.4,1) backwards}
 @keyframes drw{from{transform:translateX(60px) scale(.97);opacity:0}}
 .drw .bagl{overflow:auto;flex:1}
-.srch{position:fixed;z-index:61;top:18px;left:50%;width:min(660px,calc(100% - 20px));margin-left:calc(min(660px,100% - 20px)/-2);border-radius:24px;padding:20px;background:rgba(255,252,253,.93)!important;animation:srch .5s cubic-bezier(.2,1.1,.4,1) backwards}
+.srch{position:fixed;z-index:61;top:18px;left:50%;width:min(660px,calc(100% - 20px));margin-left:calc(min(660px,100% - 20px)/-2);border-radius:24px;padding:20px;background:rgba(255,252,253,.86)!important;animation:srch .5s cubic-bezier(.2,1.1,.4,1) backwards}
 @keyframes srch{from{transform:translateY(-26px) scale(.97);opacity:0}}
 .tst{position:fixed;z-index:70;left:50%;bottom:22px;transform:translateX(-50%);border-radius:999px;padding:10px 20px;font-size:15px;font-weight:550;color:#fff;background:#3A2846!important;border-color:transparent;box-shadow:0 18px 30px -16px rgba(58,40,70,.8);white-space:nowrap;animation:tst .5s cubic-bezier(.2,1.3,.4,1) backwards}
 @keyframes tst{from{opacity:0;transform:translate(-50%,24px) scale(.9)}}
-.veil{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:radial-gradient(60% 60% at 20% 20%,#FBD6E0,transparent 70%),radial-gradient(60% 60% at 85% 25%,#FDE7D6,transparent 70%),radial-gradient(70% 60% at 60% 95%,#DCE8FB,transparent 70%),#F1E8FB}
+/* a small soft circle that is only scaled up, never redrawn */
+.veil{position:fixed;left:-120px;top:-120px;width:240px;height:240px;z-index:80;pointer-events:none;opacity:0;will-change:transform,opacity;background:radial-gradient(closest-side,#FBDDE6,#FBE6E4 28%,#F1E8FB 58%,#EAE6FB 82%,rgba(234,230,251,0))}
 .fly{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;max-width:none!important;transform-origin:0 0}
-.in{animation:pgin .55s var(--ease) backwards}
-@keyframes pgin{from{opacity:.4}}
 .in .top h1{animation:wipe .9s var(--ease) backwards}.in .top .j{animation:up .7s var(--ease) .18s backwards}
 @supports(animation-timeline:view()){.px{animation:px linear both;animation-timeline:view()}.hbig .big{animation:leave linear both;animation-timeline:view();animation-range:exit 10% exit 100%}}
 @keyframes leave{to{opacity:.15;scale:.9;translate:0 60px}}
-@keyframes px{from{object-position:50% 30%}to{object-position:50% 72%}}
+@keyframes px{from{scale:1.14;translate:0 -6%}to{scale:1.14;translate:0 6%}}
 /* tablet */
 /* product card */
 .pc{position:relative;border-radius:20px;display:flex;flex-direction:column;height:100%;animation:var(--ca,none) .55s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*45ms) backwards;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;background:linear-gradient(170deg,rgba(255,255,255,.95),rgba(255,255,255,.7))}
@@ -369,7 +376,7 @@ body{margin:0;background:#FFFBFC}
 .visit .pic{min-height:330px;height:100%}.visit .pic img{position:absolute;inset:0}
 /* phones: the first screen belongs to the hero alone */
 @container pg (max-width:760px){
-.hero{min-height:calc(100svh - 22px);padding:78px 0 10px;display:flex;background:linear-gradient(180deg,color-mix(in srgb,var(--h1) 60%,#fff),color-mix(in srgb,var(--h2) 58%,#fff) 60%,color-mix(in srgb,var(--h3) 45%,#fff))}.mesh{-webkit-mask:none;mask:none}
+.hero{min-height:calc(100svh - 22px);padding:78px 0 10px;display:flex}
 .hbig .w{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.hbig .w>.row{margin-top:0}.dots{margin-top:0}
 .hero+.sec{padding-top:36px!important}.hdr{background:linear-gradient(135deg,#FFFDFE,#FFF9FB)!important}}
 @media (max-width:760px) and (min-height:730px){.hbig .orb{zoom:.9}.hbig .big .stage{height:416px}.hbig{--sx:.8!important}}
@@ -386,3 +393,5 @@ body{margin:0;background:#FFFBFC}
 @media (max-width:760px){.buybar{position:fixed;z-index:40;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:20px;background:rgba(255,252,253,.96);animation:srch .45s var(--ease) backwards}.buybar img{height:46px;width:auto}.buybar div{flex:1;min-width:0;line-height:1.25}.buybar b{display:block;font:400 16.5px/1.25 'Hedvig Letters Serif',Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv:has(.buybar) .tst{bottom:86px}.cv:has(.buybar) .ft{padding-bottom:92px}}
 @container pg (max-width:760px){.visit{grid-template-columns:minmax(0,1fr);gap:18px;padding:8px 8px 20px}.visit .pic{order:-1;min-height:210px}.visit .stack{padding:0 10px}.big .stage{overflow:visible;margin-inline:0}}
 @container pg (min-width:761px) and (max-width:1000px){.visit{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;padding-left:22px}}
+/* nothing keeps moving while it is off the screen or behind an open panel, see components/Reveal.jsx */
+[data-away] :is(.halo,.ing b,.bub>*,.seal>img,.seal i,.rain i),.bar[data-away]::before,.cv:has(.ov) :is(.halo,.ing b,.bub>*,.seal>img,.seal i,.bar::before){animation-play-state:paused!important}

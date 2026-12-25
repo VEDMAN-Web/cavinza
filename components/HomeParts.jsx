@@ -23,8 +23,9 @@ export function Families() {
 export function Day({ p, stops, intro }) {
   const [t, setT] = useState(50), n = t < 34 ? 0 : t < 67 ? 1 : 2, s = stops[n];
   return (
-    <div className="day" style={tint(s.tint)}>
-      <div className="dst"><div className="orb2">{stops.map((x, i) => <div key={x.name} className={i === n ? 'cl on' : 'cl'}>{cloud(x.keys, DAY_SPOTS).map((k, j) => <i key={j} className="ing" style={k.style}><b className={k.cls} /></i>)}</div>)}
+    <div className="day">
+      {stops.map((x, i) => <i key={x.name} className={i === n ? 'sky on' : 'sky'} style={tint(x.tint)} aria-hidden="true" />)}
+      <div className="dst"><div className="orb2">{stops.map((x, i) => <div key={x.name} className={i === n ? 'cl on' : 'cl'}>{cloud(x.keys, DAY_SPOTS).map((k, j) => <i key={j} className="ing" style={k.style}><b><u className={k.cls} /></b></i>)}</div>)}
         <Bottle className="bt0" p={p} alt={altOf(p)} sizes="155px" loading="lazy" /></div></div>
       <div className="stack" style={{ gap: 13 }}><h2>{p.name}, note by note</h2><p className="j">{intro}</p>
         <div className={'glass ' + (n % 2 ? 'swb' : 'swa')} style={{ borderRadius: 18, padding: '15px 18px', minHeight: 148 }} aria-live="polite"><p key={n + 'a'} style={{ color: 'var(--ac)', fontWeight: 600, fontSize: 14 }}>{s.name}</p><p key={n + 'b'} className="dsp" style={{ '--n': 1, fontSize: 20, lineHeight: 1.35, margin: '2px 0 5px' }}>{s.notes}</p><p key={n + 'c'} className="j" style={{ '--n': 2 }}>{s.text}</p></div>
