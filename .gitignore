@@ -4,3 +4,6 @@ node_modules/
 !.env.example
 *.log
 next-env.d.ts
+AGENTS.md
+CLAUDE.md
+/media

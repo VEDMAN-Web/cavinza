@@ -1,0 +1,41 @@
+import { hy } from '@/lib/hy';
+
+// Short explanations behind the round (i) buttons of the admin panel.
+const HELP = {
+  today: 'This is the work that is waiting right now. Tap an order to open it and move it to its next step.',
+  sales: 'The total of all orders placed in this time, before delivery charges. Cancelled orders are left out.',
+  toConfirm: 'New orders. Agree the delivery charge and date with the customer on WhatsApp, then confirm the order.',
+  toPack: 'Confirmed orders. Pack them, then mark them as packed so that the customer can see it.',
+  toSend: 'Packed parcels that still have to go to the courier.',
+  onWay: 'Parcels with the courier. Mark each one as delivered when it has arrived.',
+  soldOut: 'Customers can see these perfumes but cannot buy them. Tap one to put it back in stock.',
+  orders: 'Every order from the website, newest first. Search with an order number, a name or a mobile number.',
+  step: 'Shows where the order is now. The customer sees the same steps on the Track your order page as soon as you change them here.',
+  delivery: 'The amount you agreed with the customer. It is added to the total here and in the WhatsApp message. Write 0 if delivery is free.',
+  note: 'Only people who can sign in here see this note. The customer never sees it.',
+  message: 'Opens WhatsApp with a message ready for this customer and this step. You can change the words before you send it.',
+  perfumes: 'Switch a perfume to Sold out and customers can still see it but cannot buy it. The order of this list is the order on the website.',
+  name: 'The name on the website. New orders use it from now on, and old orders keep the old name.',
+  short: 'A few words under the name on the small perfume cards.',
+  line: 'The coloured line under the name on the perfume page.',
+  description: 'The first text a customer reads on the perfume page, beside the picture.',
+  story: 'The text under What it smells like. You can link a word to another page like this: [vanilla](/perfume-notes/vanilla).',
+  wearIt: 'When to wear it and how much to spray. It has its own part on the perfume page.',
+  price: 'The price of one 50 ml bottle in rupees, with all taxes. Orders already placed keep their old price.',
+  stock: 'When this is off, the button on the website says Sold out and nobody can order this perfume.',
+  address: 'The address of this page on the website. It never changes, so old links and Google results keep working.',
+  family: 'The kind of scent. It decides which collections show this perfume and how the scent finder suggests it. The main one counts most.',
+  gender: 'Puts the perfume in the men, women or unisex collection.',
+  wear: 'Shown on the perfume page and used by the scent finder.',
+  notes: 'What people smell first, next and last. Put a comma between the notes. The small ingredient pictures stay as they are.',
+  pair: 'Another perfume that customers see as a suggestion, with your reason beside it.',
+  google: 'What people see in Google before they open the page. Google can take a few days to show a change.',
+  contact: 'Customers use these numbers to call the shop and to send a WhatsApp message from the website.',
+  topBar: 'The thin line of text at the very top of every page of the website.',
+  hero: 'The five perfumes that take turns at the top of the home page, in this order. Only names with exactly two words fit, because the bottle stands between the words.',
+  pay: 'The ways to pay that customers can choose at checkout. At least one has to stay on.',
+  people: 'Everyone here can sign in. Staff can work with orders and perfumes. Owners can also change the settings and this list.',
+  link: 'Makes a new link for choosing a password. Use it when somebody has forgotten the password or the first link is too old.',
+};
+// Break points inside long words keep the justified text free of wide gaps.
+export const help = Object.fromEntries(Object.entries(HELP).map(([k, v]) => [k, hy(v)]));

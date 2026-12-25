@@ -12,6 +12,7 @@
     "start": "next start",
     "seed": "node --env-file-if-exists=.env.local scripts/seed.js",
     "orders": "node --env-file-if-exists=.env.local scripts/orders.js",
+    "admin:owner": "node --env-file-if-exists=.env.local scripts/owner.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
