@@ -10,6 +10,7 @@ id cavinza >/dev/null 2>&1 || useradd --system --create-home --home-dir /opt/cav
 install -d -o cavinza -g cavinza /opt/cavinza /opt/cavinza/releases
 install -d /opt/cavinza/acme
 install -d -o mongodb -g mongodb /var/lib/cavinza /var/lib/cavinza/db
+install -d -o cavinza -g cavinza /var/lib/cavinza/media # pictures uploaded in the admin panel
 
 cat > /etc/cavinza.env <<ENV
 MONGODB_URI=mongodb://127.0.0.1:$DB_PORT
@@ -18,6 +19,7 @@ SITE_URL=https://$HOST
 ALLOW_INDEXING=${ALLOW_INDEXING:-false}
 PORT=$PORT
 BRANCH=$BRANCH
+MEDIA_DIR=/var/lib/cavinza/media
 ENV
 chown root:cavinza /etc/cavinza.env; chmod 640 /etc/cavinza.env
 
@@ -80,9 +82,10 @@ server {
   proxy_set_header X-Forwarded-Proto https;
   proxy_set_header X-Forwarded-For \$remote_addr;
   proxy_set_header X-Real-IP \$remote_addr;
+  location = /admin/upload { client_max_body_size 9m; proxy_pass http://127.0.0.1:$PORT; }
   location / { proxy_pass http://127.0.0.1:$PORT; }
 }
 NGINX
 ln -sfn $SITE /etc/nginx/sites-enabled/cavinza; reload
 install -m 755 "$HERE/update.sh" /usr/local/bin/cavinza-update
-echo "Server ready. Now run: cavinza-update"
+echo "Server ready. Now run: cavinza-update force"
