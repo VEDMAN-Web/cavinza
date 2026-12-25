@@ -3,13 +3,13 @@ import { help } from '@/content/admin';
 import { signedIn } from '@/lib/admin';
 import { db } from '@/lib/db';
 import { dayStart } from '@/lib/desk';
-import { getProducts } from '@/lib/products';
+import { allPerfumes, picOf } from '@/lib/perfumes';
 import { tint } from '@/lib/scent';
 import { rupees } from '@/lib/site';
 import Fresh from '@/components/admin/Fresh';
 import Icon from '@/components/admin/Icon';
 import { OrderRow, Title } from '@/components/admin/Parts';
-import { Bottle } from '@/components/Pic';
+import Photo from '@/components/admin/Photo';
 
 export const metadata = { title: 'Today' };
 const LISTS = [
@@ -25,8 +25,8 @@ async function load() {
   const sold = async (since) => (await orders.aggregate([{ $match: { createdAt: { $gte: since }, status: { $ne: 'cancelled' } } }, { $group: { _id: null, n: { $sum: 1 }, sum: { $sum: '$total' } } }]).toArray())[0] || { n: 0, sum: 0 };
   // Oldest first, because the customer who has waited longest comes first.
   const list = async (status) => ({ n: await orders.countDocuments({ status }), rows: await orders.find({ status }).sort({ createdAt: 1 }).limit(SHOWN).toArray() });
-  const [today, week, products, ...lists] = await Promise.all([sold(dayStart()), sold(dayStart(6)), getProducts(), ...LISTS.map((l) => list(l[0]))]);
-  return { today, week, lists, out: products.filter((p) => !p.inStock) };
+  const [today, week, products, ...lists] = await Promise.all([sold(dayStart()), sold(dayStart(6)), allPerfumes(), ...LISTS.map((l) => list(l[0]))]);
+  return { today, week, lists, out: products.filter((p) => !p.inStock && !p.hidden) };
 }
 
 export default async function Page() {
@@ -45,7 +45,7 @@ export default async function Page() {
           {n > SHOWN && <Link className="tl" href={'/admin/orders?step=' + step}>See all {n}</Link>}
         </section>); })}
         {side[0] === 2 && <section className="glass pn"><div className="hd"><Title help={help.soldOut}>Sold out</Title><span className={out.length ? 'num on' : 'num'}>{out.length}</span></div>
-        {out.length ? <ul className="outs">{out.map((p) => <li key={p.slug}><Link className="chip" style={tint(p.look.tint)} href={'/admin/perfumes/' + p.slug}><Bottle slug={p.slug} sizes="20px" />{p.name}</Link></li>)}</ul> : <p className="none"><Icon name="tick" />Every perfume is in stock.</p>}
+        {out.length ? <ul className="outs">{out.map((p) => <li key={p.slug}><Link className="chip" style={tint(p.look.tint)} href={'/admin/perfumes/' + p.slug}><Photo src={picOf(p)} />{p.name}</Link></li>)}</ul> : <p className="none"><Icon name="tick" />Every perfume is in stock.</p>}
         </section>}</div>)}
       </div>
     </div>

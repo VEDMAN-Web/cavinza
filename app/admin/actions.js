@@ -2,13 +2,16 @@
 import { refresh, revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { collections } from '@/content/collections';
+import { policies } from '@/content/help';
 import { endSession, run, startSession } from '@/lib/admin';
-import { cleanPerfume, cleanSettings, perfumeForm } from '@/lib/clean';
+import { cleanAddress, cleanPage, cleanPerfume, cleanSettings, perfumeForm, settingsForm } from '@/lib/clean';
 import { db } from '@/lib/db';
 import { canMove } from '@/lib/desk';
 import { tooMany } from '@/lib/limit';
+import { hasPhoto } from '@/lib/media';
 import { OrderError } from '@/lib/order';
-import { getProducts } from '@/lib/products';
+import { allPerfumes, hasOriginal } from '@/lib/perfumes';
 import { checkPassword, cleanEmail, hashPassword, hashToken, newLink } from '@/lib/secrets';
 import { getSettings } from '@/lib/settings';
 
@@ -84,30 +87,59 @@ export async function setStock(slug, inStock) {
 }
 export async function movePerfume(slug, by) {
   return run('staff', async () => {
-    const list = await getProducts(), i = list.findIndex((p) => p.slug === slug), a = list[i], b = list[i + (by === 1 ? 1 : -1)];
+    const list = await allPerfumes(), i = list.findIndex((p) => p.slug === slug), a = list[i], b = list[i + (by === 1 ? 1 : -1)];
     if (!a || !b) return;
     await products().bulkWrite([[a, b.order], [b, a.order]].map(([p, order]) => ({ updateOne: { filter: { slug: p.slug }, update: { $set: { order } } } })));
     showOnSite();
   });
 }
+async function readPerfume(form, slug, list) {
+  const p = cleanPerfume(form, { slug, others: list.filter((x) => x.slug !== slug), hero: (await getSettings()).hero, original: hasOriginal(slug) });
+  for (const id of Object.values(p.photos || {})) if (!(await hasPhoto(id))) throw new OrderError('Please choose the picture again.', 'front');
+  return p;
+}
 export async function savePerfume(slug, form) {
   return run('staff', async () => {
-    const list = await getProducts(), { hero } = await getSettings();
+    const list = await allPerfumes();
     if (!list.some((p) => p.slug === slug)) throw new OrderError('We could not find this perfume.');
-    const p = cleanPerfume(form, slug, list, hero);
-    await products().updateOne({ slug }, { $set: p });
+    const p = await readPerfume(form, slug, list);
+    await products().updateOne({ slug }, { $set: p, ...(!p.photos && { $unset: { photos: '' } }) });
     showOnSite();
     return { saved: perfumeForm(p) };
+  });
+}
+// A new perfume always starts hidden.
+export async function createPerfume(form) {
+  return run('staff', async () => {
+    const list = await allPerfumes(), taken = [...list, ...collections].map((x) => x.slug);
+    const p = await readPerfume({ ...form, hidden: true }, '', list), slug = cleanAddress(form?.slug, [...taken, 'new']);
+    try { await products().insertOne({ slug, order: Math.max(0, ...list.map((x) => x.order)) + 1, ...p }); } catch (e) {
+      if (e.code === 11000) throw new OrderError('This web address is already used by another page. Please choose another.', 'slug');
+      throw e;
+    }
+    showOnSite();
+    return { slug };
+  });
+}
+
+/* text of the help pages */
+export async function savePage(page, form) {
+  return run('staff', async () => {
+    if (page !== 'questions' && !Object.hasOwn(policies, String(page))) throw new OrderError('We could not find this page.');
+    const items = cleanPage(form);
+    await db().collection('settings').updateOne({ _id: 'pages' }, { $set: { [page]: items } }, { upsert: true });
+    showOnSite();
+    return { saved: { items } };
   });
 }
 
 /* settings and people, owners only */
 export async function saveSettings(form) {
   return run('owner', async () => {
-    const saved = cleanSettings(form, await getProducts());
+    const saved = cleanSettings(form, await allPerfumes());
     await db().collection('settings').updateOne({ _id: 'shop' }, { $set: saved }, { upsert: true });
     showOnSite();
-    return { saved };
+    return { saved: settingsForm(saved) };
   });
 }
 export async function addPerson({ email, role }) {

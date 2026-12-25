@@ -4,14 +4,14 @@ import { moveOrder, saveOrder } from '@/app/admin/actions';
 import { DO, messageFor, NAME, nextStep, stepBack } from '@/lib/desk';
 import { PAY, STEPS } from '@/lib/order';
 import { rupees } from '@/lib/site';
-import { Bottle } from '../Pic';
 import Ask from './Ask';
 import { Copy, Field, offline, SaveBar, useDraft } from './Form';
 import Help from './Help';
 import Icon from './Icon';
 import { Pill, Title } from './Parts';
+import Photo from './Photo';
 
-export default function OrderDesk({ o, help, siteUrl }) {
+export default function OrderDesk({ o, pics, help, siteUrl }) {
   const form = useDraft({ delivery: o.delivery == null ? '' : String(o.delivery), note: o.privateNote || '' }, (d) => saveOrder(o.number, d)), { draft, bind, out } = form;
   const [busy, go] = useTransition(), [problem, setProblem] = useState(''), [asking, setAsking] = useState(false);
   const c = o.customer, next = nextStep(o), back = stepBack(o), off = o.status === 'cancelled', at = STEPS.findIndex((s) => s[0] === o.status);
@@ -36,7 +36,7 @@ export default function OrderDesk({ o, help, siteUrl }) {
         <div className="col">
           <section className="glass pn o2"><div className="hd"><Title>What to pack</Title></div>
             <ul className="its">{o.items.map((l, i) => (
-              <li key={i}><span className="pics">{l.slugs.map((s, j) => <Bottle key={j} slug={s} sizes="26px" />)}</span>
+              <li key={i}><span className="pics">{l.slugs.map((s, j) => <Photo key={j} src={pics[s]} />)}</span>
                 <span className="wh"><b>{l.q} x {l.box ? 'Gift box' : l.names[0]}</b>{l.box && <small>{l.names.join(', ')}</small>}{l.note && <small className="nte">Card says: {l.note}</small>}</span><b>{rupees(l.amount)}</b></li>))}</ul>
             <dl className="spec one1"><div><dt>Perfumes</dt><dd>{rupees(o.total)}</dd></div><div><dt>Delivery charge</dt><dd>{charge === null ? 'Not decided yet' : charge ? rupees(charge) : 'Free'}</dd></div><div><dt>{o.pay === 'cod' ? 'To collect in cash' : 'To receive by UPI'}</dt><dd className="big1">{rupees(o.total + (charge || 0))}</dd></div></dl>
           </section>

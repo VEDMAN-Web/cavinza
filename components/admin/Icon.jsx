@@ -3,6 +3,7 @@ import SiteIcon from '../Icon';
 const PATHS = {
   today: <><path d="M4 11.5 12 5l8 6.5" /><path d="M6.5 10v9.5h11V10" /></>,
   settings: <><path d="M4 8h9M18 8h2M4 16h2M11 16h9" /><circle cx="15.5" cy="8" r="2.4" /><circle cx="8.5" cy="16" r="2.4" /></>,
+  pages: <><path d="M6.5 4h8l3.5 3.5V20h-11.5z" /><path d="M9.5 11h6M9.5 14.5h6" /></>,
   people: <><circle cx="9.5" cy="8.5" r="3.2" /><path d="M3.5 19c.4-3.6 2.7-5.4 6-5.4s5.6 1.8 6 5.4M15.5 5.7a3.2 3.2 0 0 1 0 5.6M17.5 14c1.8.700 2.8 2.3 3 5" /></>,
   out: <><path d="M13.5 5h-8v14h8" /><path d="M10 12h10M16.5 8.5 20 12l-3.5 3.5" /></>,
   back: <path d="M14.5 6 8.5 12l6 6" />,

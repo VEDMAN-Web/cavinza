@@ -1,31 +1,52 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cleanPerfume, cleanSettings, perfumeForm } from '../lib/clean.js';
+import { faqs, policies } from '../content/help.js';
+import { cleanAddress, cleanPage, cleanPerfume, cleanSettings, EMPTY, missing, perfumeForm, webAddress } from '../lib/clean.js';
 import { canMove, dayStart, messageFor, nextStep, stepBack, when } from '../lib/desk.js';
 import { checkPassword, cleanEmail, hashPassword } from '../lib/secrets.js';
 
 const products = JSON.parse(readFileSync(new URL('../data/products.json', import.meta.url)));
 const by = (slug) => products.find((p) => p.slug === slug), field = (f) => (e) => e.field === f;
 
+const about = (slug, extra) => ({ slug, others: products.filter((p) => p.slug !== slug), hero: [], original: true, ...extra });
+
 test('every perfume survives the trip through the edit form', () => {
-  for (const p of products) {
-    const out = cleanPerfume(perfumeForm(p), p.slug, products, []);
-    for (const k in out) assert.deepEqual(out[k], p[k], `${p.slug} ${k}`);
-  }
+  for (const { slug, order, ...p } of products) assert.deepEqual(cleanPerfume(perfumeForm(p), about(slug)), { ...p, hidden: false }, slug + order);
 });
 test('bad perfume details are refused, box by box', () => {
-  const form = perfumeForm(by('desert-angel')), hero = ['desert-angel'];
-  for (const [k, v] of [['name', ''], ['name', 'Desert'], ['name', 'Blue velvet'], ['name', { $ne: 1 }], ['price', '0'], ['price', '-5'], ['price', '99.5'], ['inStock', 'yes'], ['family', 'toString'], ['second', 'Warm'], ['gender', 'x'], ['wear', null], ['top', ' , '], ['base', 'a'.repeat(31)], ['pair', 'desert-angel'], ['pair', 'nope'], ['description', 'short'], ['story', 'A long story with a bad link to [somewhere](https://example.com) else.'], ['story', 'A long story with a bad link to [somewhere](//example.com) else.'], ['title', 'x'.repeat(71)]]) {
-    assert.throws(() => cleanPerfume({ ...form, [k]: v }, 'desert-angel', products, hero), field(k), `${k} ${v}`);
+  const form = perfumeForm(by('desert-angel')), at = about('desert-angel', { hero: ['desert-angel'] });
+  for (const [k, v] of [['name', ''], ['name', 'Desert'], ['name', 'Blue velvet'], ['name', { $ne: 1 }], ['price', '0'], ['price', '-5'], ['price', '99.5'], ['inStock', 'yes'], ['family', 'toString'], ['second', 'Warm'], ['gender', 'x'], ['wear', null], ['top', ' , '], ['base', 'a'.repeat(31)], ['pair', 'desert-angel'], ['pair', 'nope'], ['description', 'short'], ['story', 'A long story with a bad link to [somewhere](javascript:x) else.'], ['story', 'A long story with a bad link to [somewhere](//example.com) else.'], ['title', 'x'.repeat(71)], ['tint', 'green'], ['topPics', []], ['topPics', ['rose', 'rose']], ['basePics', ['constructor']], ['heartPics', ['rose', 'lime', 'wood', 'salt']], ['front', '../../etc/passwd']]) {
+    assert.throws(() => cleanPerfume({ ...form, [k]: v }, at), field(k), `${k} ${v}`);
   }
-  assert.throws(() => cleanPerfume(null, 'desert-angel', products, hero), field('name'));
-  assert.deepEqual(cleanPerfume({ ...form, top: ' Cinnamon ,cinnamon, Nutmeg,' }, 'desert-angel', products, hero).notes.top, ['Cinnamon', 'Nutmeg']);
+  assert.throws(() => cleanPerfume(null, at), field('name'));
+  assert.deepEqual(cleanPerfume({ ...form, top: ' Cinnamon ,cinnamon, Nutmeg,' }, at).notes.top, ['Cinnamon', 'Nutmeg']);
+});
+test('an unfinished perfume can wait while hidden, and says what is missing', () => {
+  const at = about('', { original: false }), draft = { ...EMPTY, name: 'Amber Dusk' };
+  assert.equal(cleanPerfume(draft, at).price, null);
+  assert.throws(() => cleanPerfume({ ...draft, hidden: false }, at), field('front'));
+  assert.throws(() => cleanPerfume({ ...draft, price: 'abc' }, at), field('price'));
+  assert.ok(missing(draft, at).includes('a front picture') && missing(draft, at).includes('the price'));
+  assert.deepEqual(missing({ ...perfumeForm(by('valore')), name: 'Amber Dusk', front: '0123456789abcdef' }, at), []);
+  assert.throws(() => cleanPerfume({ ...draft, side: '0123456789abcdef' }, at), field('front'));
+});
+test('web addresses are made from names and never clash', () => {
+  assert.equal(webAddress("  Salt & Solace No. 5 "), 'salt-and-solace-no-5'); assert.equal(webAddress('Rosé d\'Été'), 'rose-dete');
+  assert.equal(cleanAddress('amber-dusk', ['men']), 'amber-dusk');
+  for (const v of ['men', 'Amber', 'a--b', '-a', '', 'a/b', null]) assert.throws(() => cleanAddress(v, ['men']), field('slug'));
+});
+test('pages keep good links and refuse broken ones', () => {
+  const ok = [['Returns', 'Write to us or read [this page](/track) or [that](https://example.com/a).']];
+  assert.deepEqual(cleanPage({ items: ok }), ok);
+  for (const { body } of Object.values(policies)) assert.deepEqual(cleanPage({ items: body }), body);
+  assert.deepEqual(cleanPage({ items: faqs }), faqs);
+  for (const [items, f] of [[[], undefined], [[['A', 'Long enough text']], 'h0'], [[...ok, ...ok], 'h1'], [[['Returns', 'x']], 't0'], [[['Returns', 'Read [this](http://example.com) now']], 't0'], [[['Returns', 'Read [this](track) now please']], 't0']]) assert.throws(() => cleanPage({ items }), field(f));
 });
 test('settings keep a way to pay and five two-word perfumes', () => {
-  const good = { phone: '+91 99982 43556', whatsapp: '99982 43556', topBar: 'Come and smell them', hero: ['sweet-reveria', 'purple-euphoria', 'blue-velvet', 'rose-mist', 'desert-angel'], cod: true, upi: false };
-  assert.deepEqual(cleanSettings(good, products), { ...good, phone: '9998243556', whatsapp: '9998243556' });
-  for (const [k, change] of [['phone', { phone: '123' }], ['whatsapp', { whatsapp: '0260 2412345' }], ['topBar', { topBar: '' }], ['hero', { hero: good.hero.slice(1) }], ['hero', { hero: ['floreille', ...good.hero.slice(1)] }], ['hero', { hero: ['rose-mist', ...good.hero.slice(1)] }], ['pay', { cod: false }]]) {
+  const good = { phone: '+91 99982 43556', whatsapp: '99982 43556', topBar: 'Come and smell them', hero: ['sweet-reveria', 'purple-euphoria', 'blue-velvet', 'rose-mist', 'desert-angel'], cod: true, upi: false, deliveryCharge: '80', freeDeliveryAbove: '' };
+  assert.deepEqual(cleanSettings(good, products), { ...good, deliveryCharge: 80, freeDeliveryAbove: null, phone: '9998243556', whatsapp: '9998243556' });
+  for (const [k, change] of [['phone', { phone: '123' }], ['whatsapp', { whatsapp: '0260 2412345' }], ['topBar', { topBar: '' }], ['hero', { hero: good.hero.slice(1) }], ['hero', { hero: ['floreille', ...good.hero.slice(1)] }], ['hero', { hero: ['rose-mist', ...good.hero.slice(1)] }], ['pay', { cod: false }], ['deliveryCharge', { deliveryCharge: '-5' }], ['freeDeliveryAbove', { freeDeliveryAbove: '0' }]]) {
     assert.throws(() => cleanSettings({ ...good, ...change }, products), field(k));
   }
 });

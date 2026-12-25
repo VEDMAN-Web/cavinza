@@ -1,12 +1,13 @@
 import { help } from '@/content/admin';
 import { signedIn } from '@/lib/admin';
-import { getProducts } from '@/lib/products';
+import { allPerfumes, picOf } from '@/lib/perfumes';
 import { FAMILY, WHO } from '@/lib/scent';
 import PerfumeList from '@/components/admin/PerfumeList';
 
 export const metadata = { title: 'Perfumes' };
 export default async function Page() {
   await signedIn();
-  const list = (await getProducts()).map((p) => ({ slug: p.slug, name: p.name, price: p.price, inStock: p.inStock, tint: p.look.tint, short: p.short, about: `${FAMILY[p.families[0]][0]}, for ${WHO[p.gender][0].toLowerCase()}` }));
+  const about = (p) => [FAMILY[p.families[0]]?.[0], WHO[p.gender] && `for ${WHO[p.gender][0].toLowerCase()}`].filter(Boolean).join(', ') || 'Not finished yet';
+  const list = (await allPerfumes()).map((p) => ({ slug: p.slug, name: p.name, price: p.price, inStock: p.inStock, hidden: !!p.hidden, tint: p.look.tint, pic: picOf(p), short: p.short, about: about(p) }));
   return <PerfumeList products={list} help={help.perfumes} />;
 }
