@@ -41,7 +41,7 @@ export function Quiz({ help, about, love }) {
   const why = ASK.map(([k, , o]) => ans[k] && o.find((x) => x[0] === ans[k])[1]).filter(Boolean).join(', ').toLowerCase() || 'a little of everything';
   return (
     <div className="stack" style={{ gap: 30 }}>
-      <div className="pdp" style={tint(best.look.tint)}><div className="gal" style={{ height: 430 }}><Ingredients p={best} /><Bottle slug={best.slug} alt={altOf(best)} sizes="190px" style={{ height: 330 }} /></div>
+      <div className="pdp" style={tint(best.look.tint)}><div className="gal" style={{ height: 430 }}><Ingredients p={best} /><Bottle p={best} alt={altOf(best)} sizes="190px" style={{ height: 330 }} /></div>
         <div className="stack" style={{ gap: 15 }}><h1>{best.name} is your match</h1><p className="dsp foil" style={{ fontSize: 18.5, lineHeight: 1.35 }}>{best.line}</p><p className="j"><Rich>{about[best.slug]}</Rich></p><p style={{ color: 'var(--mu)' }}>Matched on: {why}</p>
           <div className="row"><button className="btn bg" onClick={(e) => { flyToBag(e.currentTarget); add({ slugs: [best.slug] }); say(best.name + ' added to your bag'); }}>Add to bag, {rupees(best.price)}</button><Link className="btn bo" href={'/perfumes/' + best.slug}>See the full notes</Link></div>
           <p><button className="tl" onClick={() => { setAns(start); setStep(0); }}>Start again</button></p></div></div>

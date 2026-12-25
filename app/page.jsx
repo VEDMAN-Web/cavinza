@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { posts } from '@/content/journal';
 import { faqs } from '@/content/help';
 import { getProducts, lite } from '@/lib/products';
-import { hy } from '@/lib/hy';
-import { icon, tint } from '@/lib/scent';
+import { ready, readyFaq } from '@/lib/text';
+import { icon, tint, WHO } from '@/lib/scent';
 import { Data, meta, org, website } from '@/lib/seo';
 import { site } from '@/lib/site';
 import Faq from '@/components/Faq';
@@ -26,7 +26,8 @@ const DAY = [
 ];
 
 export default async function Home() {
-  const products = await getProducts(), by = (s) => products.find((p) => p.slug === s);
+  const products = await getProducts(), by = (s) => products.find((p) => p.slug === s), star = by('desert-angel');
+  const tiles = TILES.map((t) => [...t, by(t[2]) || products.find((p) => WHO[p.gender][1] === t[3])]).filter((t) => t[6]);
   return (
     <div className="in">
       <Data items={[org, website]} />
@@ -36,11 +37,11 @@ export default async function Home() {
         <Families />
         <div className="rv" style={{ marginTop: 26 }}><ul className="facts glass" style={{ borderRadius: 18 }}>{FACTS.map(([i, t]) => <li key={i}><Icon name={i} />{t}</li>)}</ul></div>
       </div></section>
-      <section className="sec lt" style={{ paddingTop: 0 }}><div className="w"><Day texts={DAY.map(hy)} intro={hy('A perfume changes as you wear it. Drag the pearl to move through the evening, and watch how Desert Angel unfolds from the first spray to the next morning.')} /></div></section>
+      {star && <section className="sec lt" style={{ paddingTop: 0 }}><div className="w"><Day p={lite(star)} texts={await Promise.all(DAY.map(ready))} intro={await ready(`A perfume changes as you wear it. Drag the pearl to move through the evening, and watch how ${star.name} unfolds from the first spray to the next morning.`)} /></div></section>}
       <section className="sec lt" style={{ paddingTop: 0 }}><div className="w">
         <div className="head rv"><h2>Perfume for him, for her, for anyone</h2><P>We sort our perfumes to make choosing easier, never to set rules. If a scent makes you stand a little taller, it is yours. These three collections are simply a good place to begin.</P></div>
-        <div className="tiles">{TILES.map(([n, d, s, to, a, b]) => (
-          <Link key={to} className="tile rv" style={tint(by(s).look.tint)} href={'/perfumes/' + to}><div className="stack" style={{ gap: 3 }}><h3>{n}</h3><p style={{ color: 'var(--mu)', lineHeight: 1.4, fontSize: 14.5 }}>{d}</p></div><u className={icon(a)} /><u className={icon(b)} /><Bottle className="bx" slug={s} alt={altOf(by(s))} loading="lazy" /></Link>))}</div>
+        <div className="tiles">{tiles.map(([n, d, , to, a, b, p]) => (
+          <Link key={to} className="tile rv" style={tint(p.look.tint)} href={'/perfumes/' + to}><div className="stack" style={{ gap: 3 }}><h3>{n}</h3><p style={{ color: 'var(--mu)', lineHeight: 1.4, fontSize: 14.5 }}>{d}</p></div><u className={icon(a)} /><u className={icon(b)} /><Bottle className="bx" p={p} alt={altOf(p)} loading="lazy" /></Link>))}</div>
       </div></section>
       <section className="sec dk bl"><div className="w two">
         <div className="stack rl" style={{ gap: 15 }}><h2>Not sure? Three questions, one perfume.</h2><P>Buying a fragrance online is hard when you cannot smell it. Tell us who it is for, when it will be worn and what you are drawn to, and we will match you with the Cavinza perfume that fits best.</P><div className="row"><Link className="btn bg" href="/scent-finder">Start the scent finder</Link></div></div>
@@ -57,7 +58,7 @@ export default async function Home() {
         <ul className="jl">{posts.slice(0, 3).map((a) => <li key={a.slug} className="rv"><h3><Link href={'/journal/' + a.slug}>{a.title}</Link></h3><P>{a.lead}</P><Link className="tl" style={{ alignSelf: 'flex-start' }} href={'/journal/' + a.slug} aria-label={'Read: ' + a.title}>Read the guide</Link></li>)}</ul>
       </div></section>
       <section className="sec dk pe"><div className="w side s2"><div className="stack rl" style={{ gap: 12 }}><h2>Good to know before you buy</h2><P>The questions people ask most before they choose a perfume. If yours is not here, send us a message and a real person will reply.</P><p><Link className="tl" href="/questions">See all questions</Link></p></div>
-        <Faq items={faqs.slice(0, 5).map(([q, a]) => [q, hy(a)])} /></div></section>
+        <Faq items={await readyFaq(faqs.slice(0, 5))} /></div></section>
     </div>
   );
 }

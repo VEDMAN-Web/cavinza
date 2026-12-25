@@ -56,7 +56,7 @@ export default function Hero({ list }) {
           <div className="stage"><div className="orb" ref={orb}>
             <div className="halo" /><div className="disc" />
             {list.map((x, i) => <div key={x.slug} className={i === now ? 'cl on' : 'cl'} aria-hidden="true">{cloud(keysOf(x)).map((k, n) => <i key={n} className="ing" style={k.style}><b className={k.cls} /></i>)}</div>)}
-            <div className="hb">{list.map((x, i) => <Bottle key={x.slug} className={i === now ? 'on' : ''} slug={x.slug} alt={altOf(x)} sizes="213px" fetchPriority={i ? 'low' : 'high'} />)}</div>
+            <div className="hb">{list.map((x, i) => <Bottle key={x.slug} className={i === now ? 'on' : ''} p={x} alt={altOf(x)} sizes="213px" fetchPriority={i ? 'low' : 'high'} />)}</div>
           </div></div>
           <p className={'dsp br ' + word} aria-hidden="true"><span key={p.slug}>{rest.join(' ')}</span></p>
         </div>

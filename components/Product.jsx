@@ -13,10 +13,10 @@ export function Ingredients({ p }) {
 
 export function Gallery({ p }) {
   const [view, setView] = useState(0), scene = p.slug === 'desert-angel' ? 'scene-story' : 'scene-collection';
-  const thumbs = [['Front of the bottle', <Bottle key="f" slug={p.slug} sizes="27px" />], ['Side of the bottle', <Bottle key="q" slug={p.slug} side sizes="27px" />], ['In a setting', <Scene key="s" className="cv2" name={scene} sizes="48px" />]];
+  const thumbs = [['Front of the bottle', <Bottle key="f" p={p} sizes="27px" />], ...(p.photos && !p.photos.side ? [] : [['Side of the bottle', <Bottle key="q" p={p} side sizes="27px" />]]), ['In a setting', <Scene key="s" className="cv2" name={scene} sizes="48px" />]];
   return (
     <div className="gal"><Ingredients p={p} />
-      {view === 2 ? <Scene className="cover" name={scene} alt={p.name + ' with the Cavinza collection'} /> : <Bottle key={view} slug={p.slug} side={view === 1} alt={altOf(p)} sizes="213px" fetchPriority="high" />}
+      {view === thumbs.length - 1 ? <Scene className="cover" name={scene} alt={p.name + ' with the Cavinza collection'} /> : <Bottle key={view} p={p} side={view === 1} alt={altOf(p)} sizes="213px" fetchPriority="high" />}
       <div className="th glass">{thumbs.map(([l, img], i) => <button key={l} className={i === view ? 'on' : ''} aria-label={l} aria-pressed={i === view} onClick={() => setView(i)}>{img}</button>)}</div>
     </div>
   );

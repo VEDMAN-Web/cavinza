@@ -4,9 +4,9 @@ import { collectionBySlug, collections, inCollection } from '@/content/collectio
 import { posts } from '@/content/journal';
 import { noteFor } from '@/content/notes';
 import { getProducts, lite } from '@/lib/products';
-import { hy } from '@/lib/hy';
+import { readyFaq } from '@/lib/text';
 import { FAMILY, inFamily, tint, WHEN, WHO } from '@/lib/scent';
-import { crumbs, Data, meta, org, productData } from '@/lib/seo';
+import { crumbs, Data, meta, org, productData, shareImage } from '@/lib/seo';
 import { site } from '@/lib/site';
 import Card from '@/components/Card';
 import Collection, { Crumbs } from '@/components/Collection';
@@ -25,7 +25,7 @@ export async function generateStaticParams() {
 }
 export async function generateMetadata({ params }) {
   const { slug, c, p } = await load(params);
-  return c ? meta({ path: '/perfumes/' + slug, title: c.title, description: c.description }) : meta({ path: '/perfumes/' + slug, title: p.seo.title, description: p.seo.description, image: `/og/${slug}.jpg` });
+  return c ? meta({ path: '/perfumes/' + slug, title: c.title, description: c.description }) : meta({ path: '/perfumes/' + slug, title: p.seo.title, description: p.seo.description, image: shareImage(p) });
 }
 export default async function Page({ params }) {
   const { slug, products, c, p } = await load(params);
@@ -34,9 +34,9 @@ export default async function Page({ params }) {
 
 const STAGES = [['Top notes', 'top', '#FBF1D3'], ['Heart notes', 'heart', '#FBDDE6'], ['Base notes', 'base', '#E9E0FA']];
 
-function Perfume({ p, products }) {
+async function Perfume({ p, products }) {
   const [famName, famMood, famSlug] = FAMILY[p.families[0]], [who, whoSlug] = WHO[p.gender], path = '/perfumes/' + p.slug;
-  const pair = products.find((x) => x.slug === p.pair.slug);
+  const pair = products.find((x) => x.slug === p.pair?.slug);
   const like = [pair, ...inFamily(products, p.families[0]), ...products.filter((x) => x.gender === p.gender)].filter((x, i, a) => x && x.slug !== p.slug && a.indexOf(x) === i).slice(0, 5);
   const guide = posts.find((a) => a.perfumes.includes(p.slug));
   const trail = [['Perfumes', '/perfumes'], [collectionBySlug[whoSlug].name, '/perfumes/' + whoSlug], [p.name, path]];
@@ -60,11 +60,11 @@ function Perfume({ p, products }) {
           </div>
         </div>
       </div></section>
-      <section className="sec lt"><div className="w"><div className="head"><h2>What {p.name} smells like</h2><P>{p.story}</P></div>
+      <section className="sec lt"><div className="w"><div className="head"><h2>What {p.name} smells like</h2>{p.story && <P>{p.story}</P>}</div>
         <ul className="pyr">{STAGES.map(([name, k, colour]) => <li key={k} className="rv" style={{ '--pc': colour }}><NoteIcons keys={p.look[k]} /><span style={{ color: 'var(--ac)', fontWeight: 600, fontSize: 14 }}>{name}</span><span className="dsp" style={{ fontSize: 18.5, lineHeight: 1.35 }}>{linked(p.notes[k])}</span></li>)}</ul></div></section>
       <section className="sec dk"><div className="w two" style={{ alignItems: 'start' }}>
-        <div className="stack"><h2>When and how to wear it</h2><P>{p.wearIt}</P>{pair && <P>{`If you like ${p.name}, try [${pair.name}](/perfumes/${pair.slug}) next. ${p.pair.why}`}</P>}{guide && <P>{`From the journal: [${guide.title}](/journal/${guide.slug}).`}</P>}</div>
-        <Faq items={qa.map(([q, a]) => [q, hy(a)])} /></div></section>
+        <div className="stack"><h2>When and how to wear it</h2>{p.wearIt && <P>{p.wearIt}</P>}{pair && <P>{`If you like ${p.name}, try [${pair.name}](/perfumes/${pair.slug}) next. ${p.pair.why || ''}`}</P>}{guide && <P>{`From the journal: [${guide.title}](/journal/${guide.slug}).`}</P>}</div>
+        <Faq items={await readyFaq(qa)} /></div></section>
       <section className="sec lt"><div className="w"><div className="row sp" style={{ marginBottom: 18 }}><h2>You may also like</h2><Link className="tl" href="/perfumes">See all perfumes</Link></div><div className="grid one">{like.map((x, i) => <Card key={x.slug} p={lite(x)} i={i} />)}</div></div></section>
     </div>
   );

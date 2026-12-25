@@ -81,7 +81,7 @@ function Search({ shut }) {
       </div>
       <ul className="bagl">{hits.map((p) => (
         <li key={p.slug} style={tint(p.look.tint)}>
-          <Link className="im" href={'/perfumes/' + p.slug} tabIndex={-1} aria-hidden="true" style={{ height: 70 }}><Bottle className="f" slug={p.slug} style={{ height: 62 }} /></Link>
+          <Link className="im" href={'/perfumes/' + p.slug} tabIndex={-1} aria-hidden="true" style={{ height: 70 }}><Bottle className="f" p={p} style={{ height: 62 }} /></Link>
           <div><h3><Link href={'/perfumes/' + p.slug} onClick={shut}>{p.name}</Link></h3><p style={{ color: 'var(--mu)', fontSize: 14.5 }}>{p.short}</p></div><span>{rupees(p.price)}</span>
         </li>))}</ul>
       {!hits.length && <p>No perfume matches that. Try a note such as vanilla, rose or sage.</p>}

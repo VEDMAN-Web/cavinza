@@ -1,6 +1,7 @@
 // Bottle pictures come in two sizes, so phones download the small one.
-export function Bottle({ slug, side = false, alt = '', sizes = '90px', ...rest }) {
-  const f = `/img/${slug}${side ? '-q' : ''}`;
+// A perfume uses the picture uploaded in the admin panel, or the original one.
+export function Bottle({ p, side = false, alt = '', sizes = '90px', ...rest }) {
+  const f = p.photos ? '/media/' + ((side && p.photos.side) || p.photos.front) : `/img/${p.slug}${side ? '-q' : ''}`;
   return <img src={`${f}.webp`} srcSet={`${f}-240.webp 240w, ${f}.webp 540w`} sizes={sizes} width="540" height="945" alt={alt} {...rest} />;
 }
 const SIZE = { 'scene-collection': [1800, 1000], 'scene-gift': [1500, 1100], 'scene-story': [1100, 1350], 'scene-trio': [1680, 1050] };

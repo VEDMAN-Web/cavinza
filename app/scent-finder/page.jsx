@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { getProducts } from '@/lib/products';
-import { hy } from '@/lib/hy';
+import { ready } from '@/lib/text';
 import { crumbs, Data, meta } from '@/lib/seo';
 import { Finder, Quiz } from '@/components/Finder';
 
@@ -11,6 +11,6 @@ const HELP = [
   'Go with your first instinct. Think of a smell that always makes you slow down and breathe in a little deeper.',
 ];
 export default async function Page() {
-  const about = Object.fromEntries((await getProducts()).map((p) => [p.slug, hy(p.description)])), help = HELP.map(hy);
+  const about = Object.fromEntries(await Promise.all((await getProducts()).map(async (p) => [p.slug, await ready(p.description)]))), help = await Promise.all(HELP.map(ready));
   return <div className="in"><Data items={[crumbs([['Scent finder', '/scent-finder']])]} /><section className="top dk bl" style={{ minHeight: 560 }}><div className="w"><Suspense fallback={<Quiz help={help} about={about} />}><Finder help={help} about={about} /></Suspense></div></section></div>;
 }

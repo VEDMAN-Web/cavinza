@@ -17,7 +17,7 @@ export default function Card({ p, i = 0, onAdd, eager }) {
     <article className="pc glass" style={{ ...tint(p.look.tint), '--i': i }}>
       <button className="ic ht" aria-label={(loved ? 'Remove ' : 'Save ') + p.name} aria-pressed={loved} onClick={() => toggleWish(p.slug)}><Icon name="heart" style={{ fill: loved ? '#D4567E' : 'none' }} /></button>
       <Link className="im" href={href} tabIndex={-1} aria-hidden="true">
-        <Bottle className="f" slug={p.slug} alt={altOf(p)} loading={eager ? undefined : 'lazy'} /><Bottle className="q" slug={p.slug} side loading="lazy" />
+        <Bottle className="f" p={p} alt={altOf(p)} loading={eager ? undefined : 'lazy'} /><Bottle className="q" p={p} side loading="lazy" />
         {[p.look.top[0], p.look.heart[0], p.look.base[0]].map((k, n) => <u key={n} className={icon(k)} />)}
       </Link>
       <div className="bt">

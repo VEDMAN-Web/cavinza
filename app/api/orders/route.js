@@ -17,7 +17,7 @@ export async function POST(req) {
     const orders = db().collection('orders'), before = await orders.findOne({ ref });
     if (before) return Response.json({ key: before.key, number: before.number });
 
-    const products = await db().collection('products').find().toArray();
+    const products = await db().collection('products').find({ hidden: { $ne: true } }).toArray();
     const items = priceItems(body.items, products), total = totalOf(items);
     if (body.total !== total) throw new OrderError(`A price has changed since you opened the site. The new total is ${rupees(total)}. Reload the page to continue.`, undefined, 409);
 

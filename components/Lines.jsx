@@ -13,7 +13,7 @@ export default function Lines({ fixed = false, sub }) {
   const { lines, add } = useStore();
   return (
     <ul className="bagl">{lines.map((l) => {
-      const p = l.items[0], step = (n) => add({ slugs: l.slugs, note: l.note }, n), name = lineName(l), img = <Bottle className="f" slug={p.slug} alt={altOf(p)} />;
+      const p = l.items[0], step = (n) => add({ slugs: l.slugs, note: l.note }, n), name = lineName(l), img = <Bottle className="f" p={p} alt={altOf(p)} />;
       return (
         <li key={l.slugs.join() + l.note} style={tint(p.look.tint)}>
           {fixed ? <span className="im">{img}</span> : <Link className="im" href={l.box ? '/gifts' : '/perfumes/' + p.slug} aria-label={name}>{img}</Link>}
