@@ -1,5 +1,6 @@
 import './globals.css';
 import { getProducts, lite } from '@/lib/products';
+import { getSettings } from '@/lib/settings';
 import { site } from '@/lib/site';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -18,7 +19,7 @@ export const metadata = {
 export const viewport = { themeColor: '#FBDDE5' };
 
 export default async function Layout({ children }) {
-  const products = (await getProducts()).map(lite);
+  const products = (await getProducts()).map(lite), { faqs, policies, hero, topBar, ...shop } = await getSettings();
   return (
     <html lang="en-IN">
       <head>
@@ -26,11 +27,11 @@ export default async function Layout({ children }) {
         <link rel="preload" href="/fonts/hedvig-letters-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
-        <Store products={products}><Transition>
+        <Store products={products} shop={shop}><Transition>
           <div className="cv" id="top" style={{ minHeight: '100vh' }}>
             <a className="skip" href="#main">Skip to content</a>
             <div className="pg">
-              <p className="bar">Smell all {products.length} perfumes at our shop in Kunta, Vapi</p>
+              <p className="bar">{topBar}</p>
               <Header />
               <main id="main">{children}</main>
               <Footer />

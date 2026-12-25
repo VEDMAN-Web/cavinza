@@ -23,7 +23,7 @@ export function Gallery({ p }) {
 }
 
 export function Buy({ p, url }) {
-  const { add, setOpen, wish, toggleWish } = useStore(), [q, setQ] = useState(1), saved = wish.includes(p.slug);
+  const { add, setOpen, wish, toggleWish, shop } = useStore(), [q, setQ] = useState(1), saved = wish.includes(p.slug);
   const put = (e) => { flyToBag(e.currentTarget); add({ slugs: [p.slug] }, q); setTimeout(() => setOpen('bag'), 650); };
   return (
     <>
@@ -32,7 +32,7 @@ export function Buy({ p, url }) {
         <div className="qty glass"><button className="ic" aria-label="One less" disabled={q < 2} onClick={() => setQ(q - 1)}><Icon name="less" /></button><span aria-live="polite">{q}</span><button className="ic" aria-label="One more" disabled={q > 9} onClick={() => setQ(q + 1)}><Icon name="more" /></button></div>
         <button className="btn bg full" disabled={!p.inStock} onClick={put}>{p.inStock ? 'Add to bag' : 'Sold out'}</button>
       </div>
-      <div className="row"><button className="btn bo" style={{ flex: 1 }} aria-pressed={saved} onClick={() => toggleWish(p.slug)}>{saved ? 'Saved' : 'Save for later'}</button><a className="btn bo" style={{ flex: 1 }} href={whatsapp(`Hello Cavinza, I would like to order ${q} x ${p.name} (50 ml).\n${url}`)}>Order on WhatsApp</a></div>
+      <div className="row"><button className="btn bo" style={{ flex: 1 }} aria-pressed={saved} onClick={() => toggleWish(p.slug)}>{saved ? 'Saved' : 'Save for later'}</button><a className="btn bo" style={{ flex: 1 }} href={whatsapp(shop.whatsapp, `Hello Cavinza, I would like to order ${q} x ${p.name} (50 ml).\n${url}`)}>Order on WhatsApp</a></div>
     </>
   );
 }

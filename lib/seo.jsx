@@ -12,11 +12,11 @@ export function meta({ title, description, path, image = '/og/cavinza.jpg', noin
 }
 
 const abs = (path) => site.url + path;
-export const org = {
+export const orgData = (s) => ({
   '@type': 'Store', '@id': abs('/#store'), name: 'Cavinza', alternateName: 'Cavinza Parfum and Cosmetics', url: site.url, logo: abs('/icon.png'), image: abs('/og/cavinza.jpg'),
-  description: 'Perfume and cosmetics brand from Vapi, Gujarat, making eau de parfum in 50 ml bottles.', telephone: site.phone, currenciesAccepted: 'INR', sameAs: [site.instagram],
+  description: 'Perfume and cosmetics brand from Vapi, Gujarat, making eau de parfum in 50 ml bottles.', telephone: s.phone, currenciesAccepted: 'INR', sameAs: [site.instagram],
   address: { '@type': 'PostalAddress', streetAddress: 'Shop 22, Royal Millenium, near Royal Village, Kunta', addressLocality: 'Vapi', addressRegion: 'Gujarat', addressCountry: 'IN' },
-};
+});
 export const website = { '@type': 'WebSite', '@id': abs('/#website'), name: 'Cavinza', url: site.url, publisher: { '@id': abs('/#store') } };
 export const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...list].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(path) })) });
 export const itemList = (name, products) => ({ '@type': 'ItemList', name, numberOfItems: products.length, itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs('/perfumes/' + p.slug) })) });

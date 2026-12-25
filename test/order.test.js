@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanCustomer, cleanPhone, priceItems, totalOf } from '../lib/order.js';
+import { cleanCustomer, cleanPhone, deliveryFor, payChoices, priceItems, totalOf } from '../lib/order.js';
 
 const products = [['a', 999], ['b', 500], ['c', 700]].map(([slug, price]) => ({ slug, name: slug, price, inStock: true }));
 const good = { name: 'Asha Patel', phone: '+91 98765 43210', address: '12 Lake View, Main Road', pincode: '396 191', city: 'Vapi' };
@@ -24,4 +24,14 @@ test('prices come from the database, boxes add up three perfumes', () => {
 test('bad bags are refused', () => {
   for (const items of [[], null, [{ slugs: ['zzz'], q: 1 }], [{ slugs: ['a'], q: 0 }], [{ slugs: ['a'], q: 1.5 }], [{ slugs: ['a', 'b'], q: 1 }], [{ slugs: ['a'], q: 99 }]]) assert.throws(() => priceItems(items, products));
   assert.throws(() => priceItems([{ slugs: ['a'], q: 1 }], [{ ...products[0], inStock: false }]), /out of stock/);
+});
+test('delivery charge follows the shop settings', () => {
+  assert.equal(deliveryFor(999, { deliveryCharge: null, freeDeliveryAbove: null }), null);
+  assert.equal(deliveryFor(999, { deliveryCharge: 80, freeDeliveryAbove: null }), 80);
+  assert.equal(deliveryFor(999, { deliveryCharge: 80, freeDeliveryAbove: 1500 }), 80);
+  assert.equal(deliveryFor(1500, { deliveryCharge: 80, freeDeliveryAbove: 1500 }), 0);
+  assert.equal(deliveryFor(999, { deliveryCharge: 0, freeDeliveryAbove: null }), 0);
+});
+test('only payment types that are switched on are offered', () => {
+  assert.deepEqual(payChoices({ cod: true, upi: false }).map((x) => x[0]), ['cod']);
 });

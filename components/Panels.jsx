@@ -15,7 +15,7 @@ const START = ['sweet-reveria', 'purple-euphoria', 'blue-velvet', 'rose-mist', '
 const Close = ({ shut }) => <button className="ic" aria-label="Close" onClick={shut}><Icon name="close" /></button>;
 
 export default function Panels() {
-  const { open, setOpen, toast } = useStore(), path = usePathname(), box = useRef(), back = useRef();
+  const { open, setOpen, toast, shop } = useStore(), path = usePathname(), box = useRef(), back = useRef();
   const shut = () => setOpen('');
   useEffect(() => { setOpen(''); }, [path, setOpen]);
   useEffect(() => {
@@ -41,7 +41,7 @@ export default function Panels() {
         <aside ref={box} className="drw glass" role="dialog" aria-modal="true" aria-label="Menu" style={{ gap: 6 }}>
           <div className="row sp" style={{ marginBottom: 8 }}><img src="/img/word.svg" width="120" height="24" alt="Cavinza" style={{ height: 24, width: 'auto' }} /><Close shut={shut} /></div>
           <ul style={{ flex: 1, overflow: 'auto' }}>{MENU.map(([n, href]) => <li key={href} style={{ borderTop: '1px solid var(--ln)' }}><Link className="dsp" style={{ display: 'flex', alignItems: 'center', minHeight: 46, fontSize: 18 }} href={href} onClick={shut}>{n}</Link></li>)}</ul>
-          <a className="btn bg" href={whatsapp()}>Chat on WhatsApp</a>
+          <a className="btn bg" href={whatsapp(shop.whatsapp)}>Chat on WhatsApp</a>
         </aside>)}
       {open === 'search' && <div ref={box} className="srch glass stack" role="dialog" aria-modal="true" aria-label="Search"><Search shut={shut} /></div>}
       <div role="status">{toast && <div className="tst glass">{toast}</div>}</div>

@@ -6,7 +6,8 @@ import { noteFor } from '@/content/notes';
 import { getProducts, lite } from '@/lib/products';
 import { readyFaq } from '@/lib/text';
 import { FAMILY, inFamily, tint, WHEN, WHO } from '@/lib/scent';
-import { crumbs, Data, meta, org, productData, shareImage } from '@/lib/seo';
+import { crumbs, Data, meta, orgData, productData, shareImage } from '@/lib/seo';
+import { getSettings } from '@/lib/settings';
 import { site } from '@/lib/site';
 import Card from '@/components/Card';
 import Collection, { Crumbs } from '@/components/Collection';
@@ -36,7 +37,7 @@ const STAGES = [['Top notes', 'top', '#FBF1D3'], ['Heart notes', 'heart', '#FBDD
 
 async function Perfume({ p, products }) {
   const [famName, famMood, famSlug] = FAMILY[p.families[0]], [who, whoSlug] = WHO[p.gender], path = '/perfumes/' + p.slug;
-  const pair = products.find((x) => x.slug === p.pair?.slug);
+  const s = await getSettings(), pair = products.find((x) => x.slug === p.pair?.slug);
   const like = [pair, ...inFamily(products, p.families[0]), ...products.filter((x) => x.gender === p.gender)].filter((x, i, a) => x && x.slug !== p.slug && a.indexOf(x) === i).slice(0, 5);
   const guide = posts.find((a) => a.perfumes.includes(p.slug));
   const trail = [['Perfumes', '/perfumes'], [collectionBySlug[whoSlug].name, '/perfumes/' + whoSlug], [p.name, path]];
@@ -48,7 +49,7 @@ async function Perfume({ p, products }) {
   ];
   return (
     <div className="in" style={tint(p.look.tint)}>
-      <Data items={[productData(p), crumbs(trail), org]} />
+      <Data items={[productData(p), crumbs(trail), orgData(s)]} />
       <section className="top dk pe"><div className="w" style={{ position: 'relative' }}>
         <Crumbs list={trail} />
         <div className="pdp"><Gallery key={p.slug} p={lite(p)} />

@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import { posts } from '@/content/journal';
-import { faqs } from '@/content/help';
 import { getProducts, lite } from '@/lib/products';
 import { ready, readyFaq } from '@/lib/text';
 import { icon, tint, WHO } from '@/lib/scent';
-import { Data, meta, org, website } from '@/lib/seo';
-import { site } from '@/lib/site';
+import { Data, meta, orgData, website } from '@/lib/seo';
+import { getSettings } from '@/lib/settings';
 import Faq from '@/components/Faq';
 import Hero from '@/components/Hero';
 import { Day, Families } from '@/components/HomeParts';
@@ -15,8 +14,8 @@ import { altOf, Bottle, Scene } from '@/components/Pic';
 
 export const metadata = meta({ path: '/', title: 'Cavinza | Luxury Eau de Parfum Made to Be Remembered', description: 'Shop Cavinza perfumes for men and women, from warm spice to clean citrus. 50 ml eau de parfum, gift boxes and a shop to visit in Vapi, Gujarat.' });
 
-const HERO = ['sweet-reveria', 'purple-euphoria', 'blue-velvet', 'rose-mist', 'desert-angel'];
-const FACTS = [['bottle', 'Eau de parfum, 50 ml bottles'], ['pin', 'Try before you buy in Vapi'], ['chat', 'Order help on WhatsApp'], ['card', 'UPI or cash on delivery']];
+const FACTS = [['bottle', 'Eau de parfum, 50 ml bottles'], ['pin', 'Try before you buy in Vapi'], ['chat', 'Order help on WhatsApp']];
+const PAID = (s) => (s.cod && s.upi ? 'UPI or cash on delivery' : s.cod ? 'Cash on delivery' : 'Pay by UPI');
 const TILES = [['Perfume for men', 'Woods, spice and bright citrus', 'midnight-reign', 'men', 'bloodorange', 'lavender'], ['Perfume for women', 'Flowers, fruit and soft vanilla', 'twilight-kiss', 'women', 'blossom', 'jasmine'], ['Unisex perfume', 'Scents that suit absolutely anyone', 'vermillion', 'unisex', 'anise', 'cinnamon']];
 const DRAWN = [['Fresh air and citrus', 'Fresh', 'lime'], ['Flowers in bloom', 'Floral', 'peony'], ['Spice and warmth', 'Warm', 'cinnamon'], ['Woods and oud', 'Woody', 'wood'], ['Something sweet', 'Sweet', 'marshmallow']];
 const DAY = [
@@ -26,16 +25,16 @@ const DAY = [
 ];
 
 export default async function Home() {
-  const products = await getProducts(), by = (s) => products.find((p) => p.slug === s), star = by('desert-angel');
+  const s = await getSettings(), products = await getProducts(), by = (s) => products.find((p) => p.slug === s), star = by('desert-angel');
   const tiles = TILES.map((t) => [...t, by(t[2]) || products.find((p) => WHO[p.gender][1] === t[3])]).filter((t) => t[6]);
   return (
     <div className="in">
-      <Data items={[org, website]} />
-      <Hero list={HERO.map(by).filter(Boolean).map(lite)} />
+      <Data items={[orgData(s), website]} />
+      <Hero list={s.hero.map(by).filter(Boolean).map(lite)} />
       <section className="sec lt" style={{ paddingTop: 34 }}><div className="w">
         <div className="head rv"><h2>Which one is calling your name?</h2><P>Every Cavinza scent belongs to a family. Start with the one you already love, whether that is clean citrus, fresh flowers or warm spice, and you will find your next favourite sitting close by.</P></div>
         <Families />
-        <div className="rv" style={{ marginTop: 26 }}><ul className="facts glass" style={{ borderRadius: 18 }}>{FACTS.map(([i, t]) => <li key={i}><Icon name={i} />{t}</li>)}</ul></div>
+        <div className="rv" style={{ marginTop: 26 }}><ul className="facts glass" style={{ borderRadius: 18 }}>{[...FACTS, ['card', PAID(s)]].map(([i, t]) => <li key={i}><Icon name={i} />{t}</li>)}</ul></div>
       </div></section>
       {star && <section className="sec lt" style={{ paddingTop: 0 }}><div className="w"><Day p={lite(star)} texts={await Promise.all(DAY.map(ready))} intro={await ready(`A perfume changes as you wear it. Drag the pearl to move through the evening, and watch how ${star.name} unfolds from the first spray to the next morning.`)} /></div></section>}
       <section className="sec lt" style={{ paddingTop: 0 }}><div className="w">
@@ -52,13 +51,13 @@ export default async function Home() {
         <div className="stack rr" style={{ gap: 15 }}><h2>A perfume gift box, chosen by you</h2><P>Pick any three perfumes and we will place them together in a blush box with the goldfish queen on the lid. Add a few words of your own, and it is ready for a birthday, a wedding or a quiet thank you.</P><div className="row"><Link className="btn bg" href="/gifts">Build a gift box</Link></div></div>
       </div></section>
       <section className="sec dk sk"><div className="w"><div className="pic rv vis" style={{ minHeight: 372, display: 'flex', alignItems: 'center', padding: 'clamp(12px, 2.4cqi, 28px)' }}><Scene name="scene-collection" className="px" style={{ position: 'absolute', inset: 0 }} sizes="(max-width: 760px) 200vw, 1160px" alt="The Cavinza perfume collection" loading="lazy" />
-        <div className="glass card stack" style={{ position: 'relative', maxWidth: 380, gap: 11, background: 'rgba(255, 255, 255, .8)' }}><h2 style={{ fontSize: 24 }}>Visit our perfume shop in Vapi</h2><P>Scent is personal, so come and try it on your own skin. Every perfume is on the counter at Shop 22, Royal Millenium, near Royal Village, Kunta, and there is no hurry to decide.</P><div className="row"><Link className="btn bg" href="/perfume-shop-vapi">Plan a visit</Link><a className="tl" href={`tel:${site.phone}`}>Call 99982 43556</a></div></div></div></div></section>
+        <div className="glass card stack" style={{ position: 'relative', maxWidth: 380, gap: 11, background: 'rgba(255, 255, 255, .8)' }}><h2 style={{ fontSize: 24 }}>Visit our perfume shop in Vapi</h2><P>Scent is personal, so come and try it on your own skin. Every perfume is on the counter at Shop 22, Royal Millenium, near Royal Village, Kunta, and there is no hurry to decide.</P><div className="row"><Link className="btn bg" href="/perfume-shop-vapi">Plan a visit</Link><a className="tl" href={`tel:${s.phone}`}>Call {s.phoneText}</a></div></div></div></div></section>
       <section className="sec lt"><div className="w">
         <div className="head rv"><h2>From the journal</h2><P>Short, useful reads on choosing perfume, wearing it well in Indian weather and making every bottle last. They are written in plain words, with no fragrance jargon left unexplained.</P></div>
         <ul className="jl">{posts.slice(0, 3).map((a) => <li key={a.slug} className="rv"><h3><Link href={'/journal/' + a.slug}>{a.title}</Link></h3><P>{a.lead}</P><Link className="tl" style={{ alignSelf: 'flex-start' }} href={'/journal/' + a.slug} aria-label={'Read: ' + a.title}>Read the guide</Link></li>)}</ul>
       </div></section>
       <section className="sec dk pe"><div className="w side s2"><div className="stack rl" style={{ gap: 12 }}><h2>Good to know before you buy</h2><P>The questions people ask most before they choose a perfume. If yours is not here, send us a message and a real person will reply.</P><p><Link className="tl" href="/questions">See all questions</Link></p></div>
-        <Faq items={await readyFaq(faqs.slice(0, 5))} /></div></section>
+        <Faq items={await readyFaq(s.faqs.slice(0, 5))} /></div></section>
     </div>
   );
 }
