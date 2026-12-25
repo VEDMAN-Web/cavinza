@@ -2,12 +2,12 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { createPerfume, savePerfume } from '@/app/admin/actions';
-import { MAX, missing, MOODS, webAddress } from '@/lib/clean';
-import { FAMILY, tint, WHEN, WHO } from '@/lib/scent';
+import { MAX, missing, webAddress } from '@/lib/clean';
+import { FAMILY, WHEN, WHO } from '@/lib/scent';
 import { Choice, Field, SaveBar, Switch, useDraft } from './Form';
 import Help from './Help';
 import { Title } from './Parts';
-import { Bottles, Ingredients } from './Pictures';
+import { Bottles, Ingredients, Moods } from './Pictures';
 
 const GOOD = { title: 60, about: 160 }; // Google usually cuts longer text
 const families = Object.entries(FAMILY).map(([k, v]) => [k, v[0]]), who = Object.entries(WHO).map(([k, v]) => [k, v[0]]);
@@ -63,8 +63,7 @@ export default function PerfumeForm({ slug, start, others, hero, original, usedB
           <section className="glass pn"><div className="hd"><Title help={help.photos}>Pictures and colour</Title></div>
             <Bottles slug={slug} original={original} draft={draft} set={set} tip={help.photoTip} />
             {out.field === 'front' && <p className="err">{out.error}</p>}
-            <div className="fld" role="group" aria-label="Colour mood"><div className="lb"><span>Colour mood</span><Help about="Colour mood">{help.mood}</Help></div>
-              <div className="moods">{Object.entries(MOODS).map(([k, name]) => <button key={k} type="button" style={tint(k)} aria-pressed={draft.tint === k} onClick={() => set({ tint: k })}><i />{name}</button>)}</div></div>
+            <Moods value={draft.tint} onPick={(v) => set({ tint: v })} help={help.mood} />
           </section>
           <section className="glass pn"><div className="hd"><Title>Who and when</Title></div>
             <div className="f2">

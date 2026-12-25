@@ -69,7 +69,7 @@ export const collections = [
   },
   {
     slug: 'woody', family: 'Woody', chip: 'Woody', name: 'Woody perfume', mood: 'Woody', mind: 'cedar, sandalwood, oud and vetiver', icon: 'wood',
-    intro: 'Cedar, sandalwood, oud and vetiver. Woody perfumes are calm and confident, and they have a quiet way of making simple clothes feel more considered.',
+    intro: 'Cedar, sandalwood, oud and vetiver. Woody perfumes are calm and confident, and they can make the simplest outfit feel considered.',
     heading: 'A short guide to woods',
     body: [
       'Cedar is dry and clean, like a sharpened pencil. [Sandalwood](/perfume-notes/sandalwood) is creamy and soft. [Oud](/perfume-notes/oud) is deep and resinous, and a little goes a long way. Most woody perfumes use two or three together, so notice which one you smell last, because that is the one you will live with.',
@@ -105,6 +105,4 @@ export const allPerfumes = {
 };
 
 export const collectionBySlug = Object.fromEntries(collections.map((c) => [c.slug, c]));
-export const families = collections.filter((c) => c.family);
-export const people = collections.filter((c) => c.gender);
 export const inCollection = (p, c) => (c.gender ? p.gender === c.gender : p.families.includes(c.family));

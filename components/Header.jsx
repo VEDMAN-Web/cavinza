@@ -2,14 +2,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
-import { families, people } from '@/content/collections';
 import Icon from './Icon';
 import { useStore } from './Store';
 
 const LINKS = [['/perfumes', 'Perfumes'], ['/perfumes/men', 'For him'], ['/perfumes/women', 'For her'], ['/gifts', 'Gifts'], ['/scent-finder', 'Scent finder'], ['/our-story', 'Our story'], ['/journal', 'Journal']];
 
 export default function Header() {
-  const path = usePathname(), { count, wish, setOpen, products } = useStore(), nav = useRef();
+  const path = usePathname(), { count, wish, setOpen, products, collections } = useStore(), nav = useRef(), families = collections.filter((c) => c.family), people = collections.filter((c) => c.gender);
   const slide = (e) => {
     const a = e.target.closest('.nav > li > a'), s = nav.current.style;
     if (!a) return;

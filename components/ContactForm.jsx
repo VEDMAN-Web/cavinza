@@ -1,12 +1,14 @@
 'use client';
 import { whatsapp } from '@/lib/site';
+import { useStore } from './Store';
 
 const ABOUT = ['Choosing a perfume', 'An order I placed', 'Wedding or bulk gifts', 'Selling Cavinza in my shop'];
 export default function ContactForm() {
+  const { shop } = useStore();
   const send = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    window.open(whatsapp(`Hello Cavinza, I am ${f.get('name')}.\nAbout: ${f.get('about')}\n\n${f.get('message')}`), '_blank', 'noopener');
+    window.open(whatsapp(shop.whatsapp, `Hello Cavinza, I am ${f.get('name')}.\nAbout: ${f.get('about')}\n\n${f.get('message')}`), '_blank', 'noopener');
   };
   return (
     <form className="glass card stack" style={{ gap: 16 }} onSubmit={send}><h2 style={{ fontSize: 21 }}>Write to us</h2>

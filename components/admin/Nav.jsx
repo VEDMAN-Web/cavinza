@@ -5,7 +5,7 @@ import { useTransition } from 'react';
 import { signOut } from '@/app/admin/actions';
 import Icon from './Icon';
 
-const LINKS = [['/admin', 'Today', 'today'], ['/admin/orders', 'Orders', 'parcel'], ['/admin/perfumes', 'Perfumes', 'bottle'], ['/admin/pages', 'Pages', 'pages'], ['/admin/settings', 'Settings', 'settings', true], ['/admin/people', 'People', 'people', true]];
+const LINKS = [['/admin', 'Today', 'today'], ['/admin/orders', 'Orders', 'parcel'], ['/admin/perfumes', 'Perfumes', 'bottle'], ['/admin/pages', 'Website', 'pages'], ['/admin/settings', 'Settings', 'settings', true], ['/admin/people', 'People', 'people', true]];
 function Item({ icon, name }) {
   return <span className={useLinkStatus().pending ? 'it wait' : 'it'}><Icon name={icon} />{name}</span>;
 }

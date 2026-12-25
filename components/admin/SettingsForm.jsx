@@ -21,6 +21,13 @@ export default function SettingsForm({ start, choices, help }) {
             <div className="f2"><Field label="Shop phone" id="phone" error={out}><input {...bind('phone')} type="tel" inputMode="tel" /></Field>
             <Field label="WhatsApp number" id="whatsapp" error={out}><input {...bind('whatsapp')} type="tel" inputMode="tel" /></Field></div>
           </section>
+          <section className="glass pn"><div className="hd"><Title help={help.place}>Shop address</Title></div>
+            <Field label="Shop and street" id="street" error={out}><input {...bind('street')} type="text" /></Field>
+            <div className="f2"><Field label="City" id="city" error={out}><input {...bind('city')} type="text" /></Field><Field label="State" id="state" error={out}><input {...bind('state')} type="text" /></Field></div>
+            <Field label="Opening hours" id="hours" help={help.hours} error={out}><input {...bind('hours')} type="text" placeholder="For example every day, 10 am to 9 pm" /></Field>
+            <Field label="Google Maps link" id="map" help={help.map} error={out}><input {...bind('map')} type="url" /></Field>
+            <Field label="Instagram name" id="instagram" error={out}><input {...bind('instagram')} type="text" autoCapitalize="none" spellCheck={false} /></Field>
+          </section>
           <section className="glass pn"><div className="hd"><Title help={help.topBar}>Top bar</Title></div>
             <Field label="Message" id="topBar" error={out} note={<span className={draft.topBar.length > MAX.topBar ? 'over' : undefined}>{draft.topBar.length} of {MAX.topBar}</span>}><input {...bind('topBar')} type="text" /></Field>
           </section>

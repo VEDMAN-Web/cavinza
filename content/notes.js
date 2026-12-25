@@ -41,8 +41,7 @@ export const notes = [
     choose: 'For him, [Midnight Reign](/perfumes/midnight-reign) sets it among spice and [Valore](/perfumes/valore) beside tobacco and vanilla. For her, [Solstice](/perfumes/solstice) places it with jasmine. [Blue Velvet](/perfumes/blue-velvet) uses only a touch.',
     title: 'Lavender Perfume for Men and Women, Explained', description: 'Lavender is clean, herbal and calm. See what it does in a perfume and compare the Cavinza lavender perfumes for men and women, from fresh to spicy.' },
 ];
-export const noteBySlug = Object.fromEntries(notes.map((n) => [n.slug, n]));
 
 const has = (name, n) => { const v = name.toLowerCase(); return v.includes(n.match) && !(n.exclude || []).some((x) => v.includes(x)); };
-export const noteFor = (name) => notes.find((n) => has(name, n));
+export const noteFor = (list, name) => list.find((n) => has(name, n));
 export const usesNote = (p, n) => [...p.notes.top, ...p.notes.heart, ...p.notes.base].some((x) => has(x, n));

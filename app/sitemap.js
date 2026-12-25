@@ -1,7 +1,6 @@
 import { collections } from '@/content/collections';
 import { policies } from '@/content/help';
-import { posts } from '@/content/journal';
-import { notes } from '@/content/notes';
+import { getNotes, getPosts } from '@/lib/content';
 import { getProducts } from '@/lib/products';
 import { site } from '@/lib/site';
 
@@ -11,9 +10,9 @@ export default async function sitemap() {
   return [
     ...['/', '/perfumes', '/perfume-notes', '/scent-finder', '/gifts', '/our-story', '/perfume-shop-vapi', '/journal', '/questions', '/contact'].map((p) => url(p === '/' ? '' : p)),
     ...collections.map((c) => url('/perfumes/' + c.slug)),
-    ...(await getProducts()).map((p) => url('/perfumes/' + p.slug, { images: [`${site.url}/img/${p.slug}.webp`] })),
-    ...notes.map((n) => url('/perfume-notes/' + n.slug)),
-    ...posts.map((a) => url('/journal/' + a.slug, { lastModified: a.date })),
+    ...(await getProducts()).map((p) => url('/perfumes/' + p.slug, { images: [`${site.url}${p.photos ? `/media/${p.photos.front}` : `/img/${p.slug}`}.webp`] })),
+    ...(await getNotes()).map((n) => url('/perfume-notes/' + n.slug)),
+    ...(await getPosts()).map((a) => url('/journal/' + a.slug, { lastModified: a.updated || a.date })),
     ...Object.keys(policies).map((s) => url('/' + s)),
   ];
 }

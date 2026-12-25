@@ -4,16 +4,19 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { collections } from '@/content/collections';
 import { policies } from '@/content/help';
+import { fieldsOf, kinds, moving, pages } from '@/content/pages';
 import { endSession, run, startSession } from '@/lib/admin';
 import { cleanAddress, cleanPage, cleanPerfume, cleanSettings, perfumeForm, settingsForm } from '@/lib/clean';
+import { allNotes, allPosts, getCollections } from '@/lib/content';
 import { db } from '@/lib/db';
 import { canMove } from '@/lib/desk';
 import { tooMany } from '@/lib/limit';
-import { hasPhoto } from '@/lib/media';
+import { hasPhoto, hasScene } from '@/lib/media';
 import { OrderError } from '@/lib/order';
 import { allPerfumes, hasOriginal } from '@/lib/perfumes';
 import { checkPassword, cleanEmail, hashPassword, hashToken, newLink } from '@/lib/secrets';
-import { getSettings } from '@/lib/settings';
+import { autoBar, getSettings } from '@/lib/settings';
+import { cleanFields, cleanOrder, fromForm, partsOf, plainFields } from '@/lib/words';
 
 const people = () => db().collection('people'), orders = () => db().collection('orders'), products = () => db().collection('products');
 const showOnSite = () => revalidatePath('/', 'layout');
@@ -133,11 +136,70 @@ export async function savePage(page, form) {
   });
 }
 
+/* words and pictures of the pages, guides, notes and collections */
+const content = () => db().collection('content'), NOT_FOUND = 'We could not find this page. Somebody may have removed it.';
+const about = async () => ({ perfumes: (await allPerfumes()).map((p) => p.slug), hasPicture: hasScene });
+export async function saveContent(id, form) {
+  return run('staff', async () => {
+    const def = Object.hasOwn(pages, String(id)) && pages[id];
+    if (!def) throw new OrderError(NOT_FOUND);
+    const saved = { ...(await cleanFields(fieldsOf(def), form, await about())), ...(def.sort && cleanOrder(moving(def).map((p) => p.id), form)) };
+    await content().replaceOne({ _id: 'page ' + id }, saved, { upsert: true });
+    showOnSite();
+    return { saved };
+  });
+}
+const LISTS = { journal: allPosts, notes: allNotes };
+const saveList = async (kind, items) => { await content().replaceOne({ _id: kind }, { items }, { upsert: true }); showOnSite(); };
+const listOf = (kind) => { if (!Object.hasOwn(LISTS, String(kind))) throw new OrderError(NOT_FOUND); return LISTS[kind](); };
+const dayInIndia = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
+export async function saveItem(kind, slug, form) {
+  return run('staff', async () => {
+    if (!Object.hasOwn(kinds, String(kind))) throw new OrderError(NOT_FOUND);
+    const f = await cleanFields(plainFields(partsOf(kind, slug)), form, await about()), change = fromForm[kind](f);
+    if (kind === 'collections') {
+      if (slug !== 'all' && !(await getCollections()).some((c) => c.slug === slug)) throw new OrderError(NOT_FOUND);
+      await content().updateOne({ _id: kind }, { $set: { [slug]: change } }, { upsert: true });
+      showOnSite();
+      return { saved: f };
+    }
+    const items = await listOf(kind), old = items.find((x) => x.slug === slug), hidden = form?.hidden === true;
+    if (!old) throw new OrderError(NOT_FOUND);
+    await saveList(kind, items.map((x) => (x === old ? { ...x, ...change, hidden, ...(kind === 'journal' && { updated: dayInIndia() }) } : x)));
+    return { saved: { ...f, hidden } };
+  });
+}
+// A new guide or note starts hidden, and guides start at the top of the journal.
+export async function createItem(kind, form) {
+  return run('staff', async () => {
+    const items = await listOf(kind), f = await cleanFields(plainFields(partsOf(kind)), form, await about()), slug = cleanAddress(form?.slug, [...items.map((x) => x.slug), 'new']);
+    const item = { slug, ...fromForm[kind](f), hidden: true, ...(kind === 'journal' && { date: dayInIndia() }) };
+    await saveList(kind, kind === 'journal' ? [item, ...items] : [...items, item]);
+    return { slug };
+  });
+}
+export async function removeItem(kind, slug) {
+  return run('staff', async () => {
+    const items = await listOf(kind);
+    if (items.length === 1) throw new OrderError('Keep at least one here. You can hide it instead.');
+    await saveList(kind, items.filter((x) => x.slug !== slug));
+  });
+}
+export async function moveItem(kind, slug, by) {
+  return run('staff', async () => {
+    const items = [...(await listOf(kind))], i = items.findIndex((x) => x.slug === slug), j = i + (by === 1 ? 1 : -1);
+    if (i < 0 || !items[j]) return;
+    [items[i], items[j]] = [items[j], items[i]];
+    await saveList(kind, items);
+  });
+}
+
 /* settings and people, owners only */
 export async function saveSettings(form) {
   return run('owner', async () => {
     const saved = cleanSettings(form, await allPerfumes());
-    await db().collection('settings').updateOne({ _id: 'shop' }, { $set: saved }, { upsert: true });
+    await db().collection('settings').updateOne({ _id: 'shop' }, { $set: { ...saved, topBar: saved.topBar === (await autoBar()) ? null : saved.topBar } }, { upsert: true });
     showOnSite();
     return { saved: settingsForm(saved) };
   });

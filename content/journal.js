@@ -41,7 +41,7 @@ export const posts = [
     body: [
       ['Do a little quiet research', 'Look at the bottles that are already on their shelf, and notice which one is nearly empty. That is the one they truly love. Search for its notes online and look for the same words, such as vanilla, rose or cedar, in our [note guides](/perfume-notes).'],
       ['Match the person', 'Think of three words that describe them. Cheerful and warm points towards fruit and [florals](/perfumes/floral). Calm and thoughtful suits sandalwood and iris, as in [Soul Line](/perfumes/soul-line). Bold and stylish will enjoy saffron, tobacco and oud.'],
-      ['When in doubt, stay friendly', 'Very smoky or very heavy scents are a gamble unless you know them well. Soft florals, clean citrus and gentle vanilla please almost everybody. [Sweet Reveria](/perfumes/sweet-reveria), [Floreille](/perfumes/floreille) and [Blue Velvet](/perfumes/blue-velvet) are all comfortable choices.'],
+      ['When in doubt, stay friendly', 'Very smoky or very heavy scents are a gamble unless you know them well. Almost everybody enjoys soft florals, clean citrus and a little vanilla. [Sweet Reveria](/perfumes/sweet-reveria), [Floreille](/perfumes/floreille) and [Blue Velvet](/perfumes/blue-velvet) are all comfortable choices.'],
       ['Think about when they will open it', 'A winter birthday suits something warm like [Vermillion](/perfumes/vermillion). A summer one calls for something fresh. For a wedding, choose a perfume the couple can share, so that it lives on one shelf from the first day.'],
       ['Give a choice', 'If you cannot decide, give three. A [gift box](/gifts) with one fresh, one floral and one warm perfume lets them discover what they like, and there is room to add a few words of your own.'],
     ] },
@@ -91,5 +91,4 @@ export const posts = [
       ['Test it on a quiet day', 'Try a new pairing on a Sunday at home, and smell it again after an hour. If it still pleases you, wear it out. If it does not, a little unscented soap and warm water will let you begin again.'],
     ] },
 ];
-export const postBySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
 export const readingMinutes = (p) => Math.max(2, Math.round([p.lead, ...p.body.flat()].join(' ').split(/\s+/).length / 200));

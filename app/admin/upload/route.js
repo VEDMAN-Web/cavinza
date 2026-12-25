@@ -1,5 +1,5 @@
 import { run } from '@/lib/admin';
-import { saveBottle } from '@/lib/media';
+import { saveBottle, saveScene } from '@/lib/media';
 import { OrderError } from '@/lib/order';
 
 const MAX = 8 * 1024 * 1024, TOO_BIG = 'This picture is larger than 8 MB. Please choose a smaller one.';
@@ -11,7 +11,8 @@ export async function POST(req) {
     const parts = [];
     let size = 0;
     for await (const part of req.body ?? []) { size += part.length; if (size > MAX) throw new OrderError(TOO_BIG); parts.push(part); }
-    return { id: await saveBottle(Buffer.concat(parts)) };
+    const save = new URL(req.url).searchParams.get('for') === 'page' ? saveScene : saveBottle;
+    return { id: await save(Buffer.concat(parts)) };
   });
   return Response.json(out, { status: out.error ? 400 : 201 });
 }

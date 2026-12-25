@@ -103,7 +103,7 @@
 .ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.adm .ig button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:14px;border:1px solid var(--ln);background:#fff;font-size:13px;line-height:1.25;text-align:center;transition:border-color .25s,background .25s}.ig .g{width:52px;height:52px}.adm .ig [aria-pressed=true]{border-color:#C9836A;background:linear-gradient(100deg,#FFF1EA,#FCE4EA);font-weight:600}
 .ggl{border-radius:14px;padding:12px 15px;background:#fff;border:1px solid var(--ln);font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}.ggl span{color:var(--mu)}.ggl b{display:block;font-size:17px;line-height:1.35;font-weight:500;color:#4B3A9E;margin:2px 0 3px}
 /* help pages */
-.pgl{display:flex;flex-direction:column;gap:8px}.pgl a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 96px 18px;align-items:center;gap:18px;border-radius:16px;min-height:62px;padding:10px 18px;transition:background .25s}.pgl a:hover{background:rgba(255,255,255,.95)}.pgl span{color:var(--mu)}.pgl small{text-align:right}.pgl svg.i{width:18px;height:18px;color:var(--ac)}
+.pgl{display:flex;flex-direction:column;gap:8px}.pgl a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) 18px;align-items:center;gap:18px;border-radius:16px;min-height:62px;padding:10px 18px;transition:background .25s}.pgl a:hover{background:rgba(255,255,255,.95)}.pgl span{color:var(--mu)}.pgl svg.i{width:18px;height:18px;color:var(--ac)}
 .prt{display:flex;flex-direction:column;gap:10px}.prt li{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,2fr) auto;gap:16px;align-items:start;border-radius:18px;padding:12px 18px 16px;position:relative}.prt li:has([aria-expanded=true]){z-index:8}
 .prt .num{margin-top:35px}.prt .mv{align-items:center;order:5;margin-top:31px}.prt .mv .tl{margin-left:8px}
 /* settings and people */
@@ -145,3 +145,14 @@
 .ntp{grid-template-columns:minmax(0,1fr)}.ig{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.adm .ig button{font-size:12px;letter-spacing:-.01em}
 .ppl>li{flex-wrap:wrap;gap:0 12px;padding:10px 0 4px}.ppl .wh{flex:1 1 100%}
 .hd .btn.sm{min-height:44px}}
+/* words and pictures of the website */
+.bxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:start}.bxs>.k-text,.bxs>.k-list,.bxs>.k-picture,.bxs>.k-perfumes,.bxs>.k-mood,.bxs>.k-about,.bxs>.k-title{grid-column:1/-1}
+.shot{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center}.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px}.shot .stack{gap:8px;align-items:flex-start}.shot .tl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sct{position:relative;padding-block:8px}.sct summary{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer;list-style:none;padding-right:236px}.sct summary::-webkit-details-marker{display:none}.sct summary b{font-size:16.5px}.sct summary .tl svg.i{transition:transform .3s}.sct details[open] summary .tl svg.i{transform:rotate(180deg)}.sct details[open]{padding-bottom:10px}.sct details>.bxs,.sct details>.ggl{margin-top:12px}
+.sct>.mv{position:absolute;right:14px;top:9px;align-items:center;gap:2px}.sct>.mv .swt{margin-right:8px}.sct.off summary b{color:var(--mu)}
+.itm{display:flex;flex-direction:column;gap:8px}.itm li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-radius:16px;padding:6px 14px 6px 18px;transition:background .25s}.itm li:hover{background:rgba(255,255,255,.95)}.itm a{display:flex;align-items:center;gap:14px;min-height:52px}.itm a:hover b{color:var(--ac)}.itm .g{width:40px;height:40px;flex:none}.itm svg.i{width:18px;height:18px;color:var(--ac)}
+.adm .add{align-self:flex-start}.endr{justify-content:space-between;min-height:44px}
+@media (max-width:760px){
+.bxs{grid-template-columns:minmax(0,1fr)}.shot{grid-template-columns:minmax(0,1fr);gap:10px}
+.sct summary{padding-right:0}.sct>.mv{position:static;justify-content:flex-end;border-top:1px solid var(--ln)}.sct>.mv .swt{margin-right:auto}.sct summary .tl{margin-left:auto}
+.itm li{padding:6px 8px 6px 14px;gap:6px}}

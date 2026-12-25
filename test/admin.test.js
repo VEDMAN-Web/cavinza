@@ -2,6 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { faqs, policies } from '../content/help.js';
+import { allPerfumes, collections } from '../content/collections.js';
+import { posts } from '../content/journal.js';
+import { notes } from '../content/notes.js';
+import { fieldsOf, moving, original, pages } from '../content/pages.js';
+import { cleanFields, cleanOrder, fromForm, partsOf, plainFields, toForm } from '../lib/words.js';
 import { cleanAddress, cleanPage, cleanPerfume, cleanSettings, EMPTY, missing, perfumeForm, webAddress } from '../lib/clean.js';
 import { canMove, dayStart, messageFor, nextStep, stepBack, when } from '../lib/desk.js';
 import { checkPassword, cleanEmail, hashPassword } from '../lib/secrets.js';
@@ -43,10 +48,25 @@ test('pages keep good links and refuse broken ones', () => {
   assert.deepEqual(cleanPage({ items: faqs }), faqs);
   for (const [items, f] of [[[], undefined], [[['A', 'Long enough text']], 'h0'], [[...ok, ...ok], 'h1'], [[['Returns', 'x']], 't0'], [[['Returns', 'Read [this](http://example.com) now']], 't0'], [[['Returns', 'Read [this](track) now please']], 't0']]) assert.throws(() => cleanPage({ items }), field(f));
 });
+const known = { perfumes: products.map((p) => p.slug), hasPicture: async (id) => id === '0123456789abcdef' };
+test('every page, guide, note and collection survives the trip through its edit form', async () => {
+  for (const [id, def] of Object.entries(pages)) { const { order, off, ...first } = original(id); assert.deepEqual(await cleanFields(fieldsOf(def), first, known), first, id); }
+  for (const [kind, list] of Object.entries({ journal: posts, notes: notes.map((n) => ({ exclude: [], ...n })), collections: [...collections, { ...allPerfumes, slug: 'all' }] })) {
+    for (const x of list) { const back = fromForm[kind](await cleanFields(plainFields(partsOf(kind, x.slug)), toForm[kind](x), known)); assert.deepEqual({ ...x, ...back }, { ...x, ...(kind === 'collections' && { lead: x.lead || '' }) }, x.slug); }
+  }
+});
+test('bad words, pictures and addresses are refused, box by box', async () => {
+  const { order, off, ...first } = original('home'), bad = (k, v) => assert.rejects(cleanFields(fieldsOf(pages.home), { ...first, [k]: v }, known), field(k), `${k} ${v}`);
+  for (const [k, v] of [['famH', ''], ['famH', 'a'.repeat(101)], ['famH', 'A [link](/x)'], ['famP', 'A text with a bad [link](javascript:x)'], ['star', 'nope'], ['giftPic', '../../x'], ['giftPic', 'fedcba9876543210'], ['newTo', 'javascript:alert(1)'], ['newTo', '//evil.example'], ['title', { $ne: 1 }]]) await bad(k, v);
+  assert.equal((await cleanFields(fieldsOf(pages.home), { ...first, giftPic: '0123456789abcdef' }, known)).giftPic, '0123456789abcdef');
+  const ids = moving(pages.home).map((p) => p.id);
+  assert.deepEqual(cleanOrder(ids, { order: [...ids].reverse(), off: ['news', 'x'] }), { order: [...ids].reverse(), off: ['news'] });
+  for (const o of [ids.slice(1), [...ids.slice(1), 'x'], null]) assert.throws(() => cleanOrder(ids, { order: o }));
+});
 test('settings keep a way to pay and five two-word perfumes', () => {
-  const good = { phone: '+91 99982 43556', whatsapp: '99982 43556', topBar: 'Come and smell them', hero: ['sweet-reveria', 'purple-euphoria', 'blue-velvet', 'rose-mist', 'desert-angel'], cod: true, upi: false, deliveryCharge: '80', freeDeliveryAbove: '' };
+  const good = { phone: '+91 99982 43556', whatsapp: '99982 43556', topBar: 'Come and smell them', street: 'Shop 22, Royal Millenium', city: 'Vapi', state: 'Gujarat', hours: '', map: 'https://maps.app.goo.gl/x', instagram: 'cavinza.in', hero: ['sweet-reveria', 'purple-euphoria', 'blue-velvet', 'rose-mist', 'desert-angel'], cod: true, upi: false, deliveryCharge: '80', freeDeliveryAbove: '' };
   assert.deepEqual(cleanSettings(good, products), { ...good, deliveryCharge: 80, freeDeliveryAbove: null, phone: '9998243556', whatsapp: '9998243556' });
-  for (const [k, change] of [['phone', { phone: '123' }], ['whatsapp', { whatsapp: '0260 2412345' }], ['topBar', { topBar: '' }], ['hero', { hero: good.hero.slice(1) }], ['hero', { hero: ['floreille', ...good.hero.slice(1)] }], ['hero', { hero: ['rose-mist', ...good.hero.slice(1)] }], ['pay', { cod: false }], ['deliveryCharge', { deliveryCharge: '-5' }], ['freeDeliveryAbove', { freeDeliveryAbove: '0' }]]) {
+  for (const [k, change] of [['street', { street: '' }], ['map', { map: 'javascript:x' }], ['instagram', { instagram: 'a b' }], ['phone', { phone: '123' }], ['whatsapp', { whatsapp: '0260 2412345' }], ['topBar', { topBar: '' }], ['hero', { hero: good.hero.slice(1) }], ['hero', { hero: ['floreille', ...good.hero.slice(1)] }], ['hero', { hero: ['rose-mist', ...good.hero.slice(1)] }], ['pay', { cod: false }], ['deliveryCharge', { deliveryCharge: '-5' }], ['freeDeliveryAbove', { freeDeliveryAbove: '0' }]]) {
     assert.throws(() => cleanSettings({ ...good, ...change }, products), field(k));
   }
 });

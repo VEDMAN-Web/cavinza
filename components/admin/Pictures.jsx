@@ -1,14 +1,15 @@
 'use client';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { INGREDIENTS } from '@/lib/clean';
+import { INGREDIENTS, MOODS } from '@/lib/clean';
 import { icon, tint } from '@/lib/scent';
 import { rupees } from '@/lib/site';
 import { offline } from './Form';
+import Help from './Help';
 import Icon from './Icon';
 
 const BIG = 8 * 1024 * 1024;
 
-function Upload({ label, id, has, onDone }) {
+export function Upload({ label, id, has, onDone, page }) {
   const [problem, setProblem] = useState(''), [busy, go] = useTransition();
   const send = (e) => {
     const file = e.target.files[0];
@@ -16,7 +17,7 @@ function Upload({ label, id, has, onDone }) {
     if (!file) return;
     if (file.size > BIG) { setProblem('This picture is larger than 8 MB. Please choose a smaller one.'); return; }
     go(async () => {
-      const r = await fetch('/admin/upload', { method: 'POST', body: file }).then((x) => x.json()).catch(offline);
+      const r = await fetch('/admin/upload' + (page ? '?for=page' : ''), { method: 'POST', body: file }).then((x) => x.json()).catch(offline);
       setProblem(r.error || ''); if (r.id) onDone(r.id);
     });
   };
@@ -48,17 +49,25 @@ export function Bottles({ slug, original, draft, set, tip }) {
 }
 
 // One to three floating ingredients for one stage of the perfume.
-export function Ingredients({ label, id, value, error, onPick }) {
+export function Ingredients({ label, id, value, error, onPick, max = 3 }) {
   const [open, setOpen] = useState(false), box = useRef();
   useEffect(() => { if (open) box.current.showModal(); else box.current.close(); }, [open]);
-  const flip = (k) => onPick(value.includes(k) ? value.filter((x) => x !== k) : [...value, k]);
+  const flip = (k) => onPick(max === 1 ? [k] : value.includes(k) ? value.filter((x) => x !== k) : [...value, k]);
   return (
     <div className="igs"><button type="button" id={id} className="chip" aria-label={`Pictures for the ${label}: ${value.map((k) => INGREDIENTS[k]).join(', ') || 'none yet'}. Change them`} onClick={() => setOpen(true)}>{value.length ? value.map((k) => <i key={k} className={icon(k)} />) : null}<span>{value.length ? 'Change' : 'Choose pictures'}</span></button>
       {error?.field === id && <p className="err">{error.error}</p>}
       <dialog className="ask pick" ref={box} onClose={() => setOpen(false)} aria-label={`Pictures for the ${label}`}>
         <div className="hd"><h2>Pictures for the {label}</h2><button type="button" className="btn bg" onClick={() => setOpen(false)}>Done</button></div>
-        <p>{value.length} of 3 chosen. The first one is the most important.</p>
-        <div className="ig">{Object.entries(INGREDIENTS).map(([k, name]) => <button key={k} type="button" aria-pressed={value.includes(k)} disabled={value.length > 2 && !value.includes(k)} onClick={() => flip(k)}><i className={icon(k)} /><span>{name}</span></button>)}</div>
+        <p>{max === 1 ? 'Choose one.' : `${value.length} of 3 chosen. The first one is the most important.`}</p>
+        <div className="ig">{Object.entries(INGREDIENTS).map(([k, name]) => <button key={k} type="button" aria-pressed={value.includes(k)} disabled={max > 1 && value.length > 2 && !value.includes(k)} onClick={() => flip(k)}><i className={icon(k)} /><span>{name}</span></button>)}</div>
       </dialog></div>
+  );
+}
+
+// The colour mood of a perfume or a note.
+export function Moods({ value, onPick, help }) {
+  return (
+    <div className="fld" role="group" aria-label="Colour mood"><div className="lb"><span>Colour mood</span>{help && <Help about="Colour mood">{help}</Help>}</div>
+      <div className="moods">{Object.entries(MOODS).map(([k, name]) => <button key={k} type="button" style={tint(k)} aria-pressed={value === k} onClick={() => onPick(k)}><i />{name}</button>)}</div></div>
   );
 }
